@@ -22,7 +22,7 @@ export const storefrontGuide = {
   eyebrow: "Resources",
   title: "Shopify, Stripe Checkout, or a Custom Storefront?",
   subtitle: "A practical guide for small businesses ready to sell online",
-  byline: "By Alexis Beam | Alexis Beam Design",
+  byline: "BY ALEXIS BEAM | NOVEMBER 30, 2026",
   intro: [
     "If you make six products and ship orders from your kitchen table, you probably don’t need the same online store as a business with 200 products and three people packing orders. Both need to take payments. What happens after someone pays is where the decision gets interesting.",
     "I’m a web designer based in Atlanta, and I work with small businesses across the U.S. The first question I’d ask is: What happens after someone clicks Buy? Who checks stock, packs the order, prints the label, and handles a return? The right setup makes that day easier.",
