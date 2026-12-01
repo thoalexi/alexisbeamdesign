@@ -10,6 +10,7 @@ const PATHS = [
   "/small-business-web-design",
   "/website-redesign",
   "/workflow-automation",
+  "/resources/choosing-a-small-business-storefront",
 ] as const;
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

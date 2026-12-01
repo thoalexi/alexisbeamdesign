@@ -15,6 +15,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SmallBusinessWebDesignRouteImport } from './routes/small-business-web-design'
 import { Route as WebsiteRedesignRouteImport } from './routes/website-redesign'
 import { Route as WorkflowAutomationRouteImport } from './routes/workflow-automation'
+import { Route as ResourcesChoosingASmallBusinessStorefrontRouteImport } from './routes/resources.choosing-a-small-business-storefront'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,12 @@ const WorkflowAutomationRoute = WorkflowAutomationRouteImport.update({
   path: '/workflow-automation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesChoosingASmallBusinessStorefrontRoute =
+  ResourcesChoosingASmallBusinessStorefrontRouteImport.update({
+    id: '/resources/choosing-a-small-business-storefront',
+    path: '/resources/choosing-a-small-business-storefront',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
   '/small-business-web-design': typeof SmallBusinessWebDesignRoute
   '/website-redesign': typeof WebsiteRedesignRoute
   '/workflow-automation': typeof WorkflowAutomationRoute
+  '/resources/choosing-a-small-business-storefront': typeof ResourcesChoosingASmallBusinessStorefrontRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -70,6 +78,7 @@ export interface FileRoutesByTo {
   '/small-business-web-design': typeof SmallBusinessWebDesignRoute
   '/website-redesign': typeof WebsiteRedesignRoute
   '/workflow-automation': typeof WorkflowAutomationRoute
+  '/resources/choosing-a-small-business-storefront': typeof ResourcesChoosingASmallBusinessStorefrontRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -80,6 +89,7 @@ export interface FileRoutesById {
   '/small-business-web-design': typeof SmallBusinessWebDesignRoute
   '/website-redesign': typeof WebsiteRedesignRoute
   '/workflow-automation': typeof WorkflowAutomationRoute
+  '/resources/choosing-a-small-business-storefront': typeof ResourcesChoosingASmallBusinessStorefrontRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -91,6 +101,7 @@ export interface FileRouteTypes {
     | '/small-business-web-design'
     | '/website-redesign'
     | '/workflow-automation'
+    | '/resources/choosing-a-small-business-storefront'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -100,6 +111,7 @@ export interface FileRouteTypes {
     | '/small-business-web-design'
     | '/website-redesign'
     | '/workflow-automation'
+    | '/resources/choosing-a-small-business-storefront'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -109,6 +121,7 @@ export interface FileRouteTypes {
     | '/small-business-web-design'
     | '/website-redesign'
     | '/workflow-automation'
+    | '/resources/choosing-a-small-business-storefront'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -119,6 +132,7 @@ export interface RootRouteChildren {
   SmallBusinessWebDesignRoute: typeof SmallBusinessWebDesignRoute
   WebsiteRedesignRoute: typeof WebsiteRedesignRoute
   WorkflowAutomationRoute: typeof WorkflowAutomationRoute
+  ResourcesChoosingASmallBusinessStorefrontRoute: typeof ResourcesChoosingASmallBusinessStorefrontRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -166,6 +180,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkflowAutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources/choosing-a-small-business-storefront': {
+      id: '/resources/choosing-a-small-business-storefront'
+      path: '/resources/choosing-a-small-business-storefront'
+      fullPath: '/resources/choosing-a-small-business-storefront'
+      preLoaderRoute: typeof ResourcesChoosingASmallBusinessStorefrontRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -183,6 +204,8 @@ const rootRouteChildren: RootRouteChildren = {
   SmallBusinessWebDesignRoute: SmallBusinessWebDesignRoute,
   WebsiteRedesignRoute: WebsiteRedesignRoute,
   WorkflowAutomationRoute: WorkflowAutomationRoute,
+  ResourcesChoosingASmallBusinessStorefrontRoute:
+    ResourcesChoosingASmallBusinessStorefrontRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport

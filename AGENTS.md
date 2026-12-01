@@ -24,3 +24,4 @@
 - Service navigation destinations live in `src/data/site.ts` and render through ServiceNavigationLink in desktop, mobile, and footer menus, so all entry points stay aligned.
 - Audit promotion copy lives with websiteDiagnosis in src/data/site.ts and renders through AuditBanner in the shared Header; fixed banner heights offset content, anchors, and the mobile menu to prevent overlap.
 - Temporary seasonal homepage styling is gated by seasonalHomepageEnabled in src/data/seasonal.ts; keep its static decoration and CSS scoped to the homepage so disabling one setting restores the original presentation without changing content or behavior.
+- Resource articles are a small fixed set in `src/data/resources.ts`, each with its own route under `src/routes/resources.*` and a sitemap entry; move them out of code if they grow into a blog (server memory).
