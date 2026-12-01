@@ -4,8 +4,11 @@
  * Copy is supplied by Alexis: keep it verbatim.
  */
 
+/** A phrase inside a paragraph's text that links out; `text` must appear in the paragraph exactly once. */
+export type ArticleLink = { text: string; href: string };
+
 export type ArticleBlock =
-  | { type: "paragraph"; text: string }
+  | { type: "paragraph"; text: string; links?: ArticleLink[] }
   | { type: "options"; items: { term: string; text: string }[] };
 
 export type ArticleSection = { heading: string; blocks: ArticleBlock[] };
@@ -41,14 +44,14 @@ export const storefrontGuide = {
     {
       heading: "Start with Stripe when selling is simple",
       blocks: [
-        { type: "paragraph", text: "Imagine you sell a few kinds of body butter and lip balm. Customers need to see photos, choose a product, and pay. You’re fine keeping stock counts yourself and packing orders as they come in. A simple website with product pages and Stripe Payment Links can be enough to start. The buttons send buyers to a Stripe-hosted payment page. Payment Links can also collect a shipping address and offer shipping rates you configure." },
+        { type: "paragraph", text: "Imagine you sell a few kinds of body butter and lip balm. Customers need to see photos, choose a product, and pay. You’re fine keeping stock counts yourself and packing orders as they come in. A simple website with product pages and Stripe Payment Links can be enough to start. The buttons send buyers to a Stripe-hosted payment page. Payment Links can also collect a shipping address and offer shipping rates you configure.", links: [{ text: "Stripe Payment Links can be enough", href: "https://docs.stripe.com/payment-links" }] },
         { type: "paragraph", text: "The catch is that the payment page doesn’t give you a complete store back office. Before choosing this route, decide how customers will buy several items together, how you’ll avoid overselling, and where you’ll keep track of what’s shipped. If your answers involve three spreadsheets and a lot of remembering, start with Shopify." },
       ],
     },
     {
       heading: "Choose Shopify when running the store takes real time",
       blocks: [
-        { type: "paragraph", text: "If you sell a scrub in several scents and sizes, need to know which versions are in stock, and want one place to see what’s paid and what still needs to ship, I’d start with Shopify. Its admin gives you tools to manage inventory, orders, and fulfillment. You can still have a site that feels like your brand." },
+        { type: "paragraph", text: "If you sell a scrub in several scents and sizes, need to know which versions are in stock, and want one place to see what’s paid and what still needs to ship, I’d start with Shopify. Its admin gives you tools to manage inventory, orders, and fulfillment. You can still have a site that feels like your brand.", links: [{ text: "manage inventory", href: "https://help.shopify.com/en/manual/inventory-and-locations/" }, { text: "orders, and fulfillment", href: "https://help.shopify.com/en/manual/orders" }] },
         { type: "paragraph", text: "Budget for the subscription and any apps you actually need. Compare that with the time you’d spend managing stock, refunds, and shipping manually. A slightly simpler website that you can run yourself is often the better buy." },
       ],
     },

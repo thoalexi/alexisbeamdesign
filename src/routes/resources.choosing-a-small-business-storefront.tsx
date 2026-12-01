@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
-import { storefrontGuide as article } from "@/data/resources";
+import { storefrontGuide as article, type ArticleLink } from "@/data/resources";
 
 export const Route = createFileRoute("/resources/choosing-a-small-business-storefront")({
   head: () => ({
@@ -34,6 +35,31 @@ export const Route = createFileRoute("/resources/choosing-a-small-business-store
   component: StorefrontGuide,
 });
 
+/** Splits a paragraph around its linked phrases, in the order they appear. */
+function linkedText(text: string, links: readonly ArticleLink[] = []) {
+  const parts: ReactNode[] = [];
+  let rest = text;
+  for (const link of [...links].sort((a, b) => text.indexOf(a.text) - text.indexOf(b.text))) {
+    const at = rest.indexOf(link.text);
+    if (at < 0) continue;
+    parts.push(rest.slice(0, at));
+    parts.push(
+      <a
+        key={link.href}
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-foreground underline decoration-accent underline-offset-4 transition-colors duration-300 hover:text-accent"
+      >
+        {link.text}
+      </a>,
+    );
+    rest = rest.slice(at + link.text.length);
+  }
+  parts.push(rest);
+  return parts;
+}
+
 function StorefrontGuide() {
   return (
     <>
@@ -64,7 +90,7 @@ function StorefrontGuide() {
                   <div className="editorial-body mt-5 space-y-4 text-muted-foreground">
                     {section.blocks.map((block) =>
                       block.type === "paragraph" ? (
-                        <p key={block.text}>{block.text}</p>
+                        <p key={block.text}>{linkedText(block.text, block.links)}</p>
                       ) : (
                         <ul key={section.heading} className="space-y-4">
                           {block.items.map((item) => (

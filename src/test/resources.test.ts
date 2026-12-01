@@ -15,4 +15,18 @@ describe("Storefront guide article", () => {
     expect(storefrontGuide.url).toBe(`https://alexisbeamdesign.com${storefrontGuide.path}`);
     expect(storefrontGuide.cta).toEqual({ label: "Tell Me About Your Project", href: "/#contact" });
   });
+
+  it("keeps the article's three outbound links, each on a phrase found once in its paragraph", () => {
+    const links = storefrontGuide.sections.flatMap((section) =>
+      section.blocks.flatMap((block) =>
+        block.type === "paragraph" ? (block.links ?? []).map((link) => ({ ...link, paragraph: block.text })) : [],
+      ),
+    );
+    expect(links.map((link) => [link.text, link.href])).toEqual([
+      ["Stripe Payment Links can be enough", "https://docs.stripe.com/payment-links"],
+      ["manage inventory", "https://help.shopify.com/en/manual/inventory-and-locations/"],
+      ["orders, and fulfillment", "https://help.shopify.com/en/manual/orders"],
+    ]);
+    for (const link of links) expect(link.paragraph.split(link.text)).toHaveLength(2);
+  });
 });
