@@ -591,8 +591,13 @@ html[data-theme="after-dark"] .project-stage::before {
 }
 
 /* Temporary homepage print treatment. All selectors disappear behind one setting. */
-.seasonal-homepage {
-  overflow-x: clip;
+/* Seasonal artwork stays hidden unless Classic is active, including before hydration. */
+.seasonal-homepage { overflow-x: clip; }
+.christmas-lights, .christmas-paper, .christmas-starbursts { display: none; }
+html[data-theme="classic"] .seasonal-homepage .seasonal-hero-art { display: none; }
+html[data-theme="classic"] .seasonal-homepage .seasonal-about-layout { margin-top: 6rem; }
+
+html[data-theme="classic"] .seasonal-homepage {
   --christmas-paper: #F7F0E3;
   --christmas-print-ink: oklch(0.3 0.017 125);
   --christmas-cherry: oklch(0.55 0.18 23);
@@ -607,7 +612,7 @@ html[data-theme="after-dark"] .project-stage::before {
   --christmas-glass-highlight: oklch(0.98 0.025 85);
   --christmas-bulb-edge: oklch(0.4 0.035 130 / 28%);
 }
-.seasonal-homepage :is(.site-header, .personality-hero) {
+html[data-theme="classic"] .seasonal-homepage :is(.site-header, .personality-hero) {
   --background: var(--christmas-paper);
   --foreground: oklch(0.254 0 0);
   --accent: oklch(0.53 0.04 215);
@@ -620,47 +625,48 @@ html[data-theme="after-dark"] .project-stage::before {
   --personality-shadow: none;
   color: var(--foreground);
 }
-html .seasonal-homepage .site-header .font-serif {
+html[data-theme="classic"] .seasonal-homepage .site-header .font-serif {
   font-family: var(--personality-display);
   font-weight: 400;
 }
-html .seasonal-homepage .site-header nav > a .font-serif { font-size: 1.875rem; }
-.seasonal-homepage .site-header { background-color: var(--christmas-paper); }
-.seasonal-homepage .personality-hero {
+html[data-theme="classic"] .seasonal-homepage .site-header nav > a .font-serif { font-size: 1.875rem; }
+html[data-theme="classic"] .seasonal-homepage .site-header { background-color: var(--christmas-paper); }
+html[data-theme="classic"] .seasonal-homepage .personality-hero {
   background-color: var(--christmas-paper);
   background-image: none;
   isolation: isolate;
   padding-top: 14.75rem;
   padding-bottom: 1rem;
 }
-.seasonal-homepage .personality-hero::before,
-.seasonal-homepage .personality-hero::after { content: none; }
-.seasonal-homepage .personality-hero > .relative { z-index: 1; }
-html .seasonal-homepage .hero-heading { font-family: var(--personality-display); font-size: 2.875rem; line-height: 1.02; font-weight: 400; font-variation-settings: normal; }
-html .seasonal-homepage .hero-heading .italic { font-style: italic; }
-.seasonal-homepage :is(.site-header, .personality-hero) .site-cta { border-radius: 0; box-shadow: none; }
-.seasonal-homepage .personality-hero .site-cta { background: var(--foreground); color: var(--background); border: 0; }
-.seasonal-homepage .personality-hero .site-cta:hover { background: var(--accent); }
-.seasonal-homepage .site-header .site-cta { background: transparent; color: var(--foreground); }
-.seasonal-homepage .site-header .site-cta:hover { background: var(--foreground); color: var(--background); }
-.seasonal-homepage .site-header #mobile-menu .site-cta { background: var(--foreground); color: var(--background); }
-.seasonal-homepage .site-header #mobile-menu .site-cta:hover { background: var(--accent); }
-.seasonal-homepage .christmas-lights {
+html[data-theme="classic"] .seasonal-homepage .personality-hero::before,
+html[data-theme="classic"] .seasonal-homepage .personality-hero::after { content: none; }
+html[data-theme="classic"] .seasonal-homepage .personality-hero > .relative { z-index: 1; }
+html[data-theme="classic"] .seasonal-homepage .hero-heading { font-family: var(--personality-display); font-size: 2.875rem; line-height: 1.02; font-weight: 400; font-variation-settings: normal; }
+html[data-theme="classic"] .seasonal-homepage .hero-heading .italic { font-style: italic; }
+html[data-theme="classic"] .seasonal-homepage :is(.site-header, .personality-hero) .site-cta { border-radius: 0; box-shadow: none; }
+html[data-theme="classic"] .seasonal-homepage .personality-hero .site-cta { background: var(--foreground); color: var(--background); border: 0; }
+html[data-theme="classic"] .seasonal-homepage .personality-hero .site-cta:hover { background: var(--accent); }
+html[data-theme="classic"] .seasonal-homepage .site-header .site-cta { background: transparent; color: var(--foreground); }
+html[data-theme="classic"] .seasonal-homepage .site-header .site-cta:hover { background: var(--foreground); color: var(--background); }
+html[data-theme="classic"] .seasonal-homepage .site-header #mobile-menu .site-cta { background: var(--foreground); color: var(--background); }
+html[data-theme="classic"] .seasonal-homepage .site-header #mobile-menu .site-cta:hover { background: var(--accent); }
+html[data-theme="classic"] .seasonal-homepage .christmas-lights {
+  display: block;
   position: absolute;
   inset: 6.75rem 0 auto;
   z-index: 0;
   pointer-events: none;
   user-select: none;
 }
-.seasonal-homepage .christmas-lights-feature {
+html[data-theme="classic"] .seasonal-homepage .christmas-lights-feature {
   inset: auto -1rem calc(100% + .5rem);
 }
-.seasonal-homepage .christmas-lights-feature .christmas-lights-desktop { display: none; }
-.seasonal-homepage .seasonal-inquiry { padding-top: calc(20% + 1.5rem); }
-.seasonal-homepage .seasonal-inquiry .christmas-lights-feature { inset: 0 0 auto; }
+html[data-theme="classic"] .seasonal-homepage .christmas-lights-feature .christmas-lights-desktop { display: none; }
+html[data-theme="classic"] .seasonal-homepage .seasonal-inquiry { padding-top: calc(20% + 1.5rem); }
+html[data-theme="classic"] .seasonal-homepage .seasonal-inquiry .christmas-lights-feature { inset: 0 0 auto; }
 @media (min-width: 768px) {
-  .seasonal-homepage .seasonal-portrait-sticky { top: 16.5rem; }
-  html .seasonal-homepage .site-header nav > a .font-serif { font-size: 2.25rem; }
+  html[data-theme="classic"] .seasonal-homepage .seasonal-portrait-sticky { top: 16.5rem; }
+  html[data-theme="classic"] .seasonal-homepage .site-header nav > a .font-serif { font-size: 2.25rem; }
 }
 .christmas-lights svg { display: block; width: 100%; height: auto; overflow: visible; }
 .christmas-lights .christmas-lights-desktop { display: none; }
@@ -671,8 +677,8 @@ html .seasonal-homepage .hero-heading .italic { font-style: italic; }
 .christmas-bulb-butter { color: var(--christmas-butter); }
 .christmas-bulb-ivory { color: var(--christmas-ivory); }
 .christmas-bulb-pink { color: var(--christmas-pink); }
-.seasonal-homepage .christmas-paper,
-.seasonal-homepage .christmas-starbursts {
+html[data-theme="classic"] .seasonal-homepage .christmas-paper,
+html[data-theme="classic"] .seasonal-homepage .christmas-starbursts {
   display: block;
   position: absolute;
   inset: 0;
@@ -686,7 +692,7 @@ html .seasonal-homepage .hero-heading .italic { font-style: italic; }
 .christmas-starburst-teal { fill: var(--christmas-teal); opacity: .55; }
 .christmas-starburst-cherry { fill: var(--christmas-cherry); opacity: .48; }
 .christmas-starburst-pink { fill: var(--christmas-pink); opacity: .8; }
-.seasonal-homepage footer { border-top: 1px solid var(--christmas-cranberry); }
+html[data-theme="classic"] .seasonal-homepage footer { border-top: 1px solid var(--christmas-cranberry); }
 @media (max-width: 639px) {
   .christmas-starburst-teal { transform: translate(1390px, 470px) scale(.65); }
   .christmas-starburst-cherry { display: none; }
@@ -695,21 +701,21 @@ html .seasonal-homepage .hero-heading .italic { font-style: italic; }
 @media (min-width: 640px) {
   .christmas-lights .christmas-lights-desktop { display: block; }
   .christmas-lights .christmas-lights-mobile { display: none; }
-  .seasonal-homepage .personality-hero { padding-top: 18rem; padding-bottom: 4rem; }
-  html .seasonal-homepage .hero-heading { font-size: 4rem; }
+  html[data-theme="classic"] .seasonal-homepage .personality-hero { padding-top: 18rem; padding-bottom: 4rem; }
+  html[data-theme="classic"] .seasonal-homepage .hero-heading { font-size: 4rem; }
 }
 @media (min-width: 768px) {
-  .seasonal-homepage .personality-hero { padding-top: 18rem; padding-bottom: 6rem; }
-  html .seasonal-homepage .hero-heading { font-size: 4.5rem; }
+  html[data-theme="classic"] .seasonal-homepage .personality-hero { padding-top: 18rem; padding-bottom: 6rem; }
+  html[data-theme="classic"] .seasonal-homepage .hero-heading { font-size: 4.5rem; }
 }
 @media (min-width: 1024px) {
-  html .seasonal-homepage .hero-heading { font-size: 5.5rem; }
+  html[data-theme="classic"] .seasonal-homepage .hero-heading { font-size: 5.5rem; }
 }
 @media (min-width: 1280px) {
-  .seasonal-homepage .personality-hero { padding-top: 20rem; }
-  html .seasonal-homepage .hero-heading { font-size: 7rem; }
+  html[data-theme="classic"] .seasonal-homepage .personality-hero { padding-top: 20rem; }
+  html[data-theme="classic"] .seasonal-homepage .hero-heading { font-size: 7rem; }
 }
 @media (min-width: 1536px) {
-  .seasonal-homepage .personality-hero { padding-top: 24rem; }
-  html .seasonal-homepage .hero-heading { font-size: 8rem; }
+  html[data-theme="classic"] .seasonal-homepage .personality-hero { padding-top: 24rem; }
+  html[data-theme="classic"] .seasonal-homepage .hero-heading { font-size: 8rem; }
 }

@@ -103,7 +103,7 @@ function Hero() {
   return (
     <section id="top" className="personality-hero relative flex flex-col justify-center overflow-hidden px-6 pb-16 pt-36 md:min-h-[90svh] md:px-10 md:pb-24 md:pt-40">
       {seasonalHomepageEnabled && <><ChristmasPaper /><ChristmasLights /></>}
-      <svg aria-hidden="true" className={cn("pointer-events-none absolute inset-0 h-full w-full", seasonalHomepageEnabled && "hidden")} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <svg aria-hidden="true" className="seasonal-hero-art pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
         <path className="hero-line" d="M-40 720 C 320 640, 520 260, 860 300 S 1300 520, 1500 140" stroke="var(--terracotta)" strokeWidth="1" strokeDasharray="1200" />
         <circle cx="1130" cy="250" r="140" stroke="var(--aegean)" strokeOpacity="0.35" strokeWidth="1" />
       </svg>
@@ -256,8 +256,8 @@ function About() {
     <section id="about" className="px-6 pb-14 pt-28 md:px-10 md:pb-20 md:pt-40">
       <div className="mx-auto max-w-7xl">
         <SectionHead eyebrow="A little about me" title={<>A creative mind.<br /><em className="text-accent">An analytical <span className="whitespace-nowrap">one, too.</span></em></>} />
-        <div className={cn("grid items-start gap-12 md:grid-cols-12 md:gap-10", seasonalHomepageEnabled ? "mt-24" : "mt-12")}>
-          <Reveal className={cn("md:col-span-5 md:sticky md:self-start", seasonalHomepageEnabled ? "seasonal-portrait-sticky" : "md:top-28")}>
+        <div className="seasonal-about-layout mt-12 grid items-start gap-12 md:grid-cols-12 md:gap-10">
+          <Reveal className="seasonal-portrait-sticky md:col-span-5 md:sticky md:top-28 md:self-start">
             <div className={cn("relative mx-auto w-full max-w-[300px] md:mx-0 md:max-w-[380px]", seasonalHomepageEnabled && "seasonal-portrait")}>
               {seasonalHomepageEnabled && <ChristmasLights variant="feature" />}
               <img
