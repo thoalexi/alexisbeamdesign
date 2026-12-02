@@ -3,7 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
-import { storefrontGuide } from "@/data/resources";
+import { healthCheck, storefrontGuide } from "@/data/resources";
 
 describe("Storefront guide article", () => {
   it("routes its public path to a page, not the 404 fallback", () => {
@@ -28,5 +28,29 @@ describe("Storefront guide article", () => {
       ["orders, and fulfillment", "https://help.shopify.com/en/manual/orders"],
     ]);
     for (const link of links) expect(link.paragraph.split(link.text)).toHaveLength(2);
+  });
+});
+
+describe("Website Health Check page", () => {
+  it("routes its public path to a page, not the 404 fallback", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes(healthCheck.path).at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+
+  it("points its canonical URL at itself and its buttons at the assessment and the Website Diagnosis", () => {
+    expect(healthCheck.url).toBe("https://alexisbeamdesign.com/resources/website-health-check");
+    expect(healthCheck.hero.primary).toEqual({ label: "Start the Assessment", href: "#assessment" });
+    expect(healthCheck.hero.secondary).toEqual({ label: "How it works", href: "#how-it-works" });
+    expect(healthCheck.diagnosis.primary).toEqual({
+      label: "Get My Website Diagnosis",
+      href: "https://websiteaudit.alexisbeamdesign.com",
+      cta: "website-diagnosis",
+    });
+  });
+
+  it("lists the eleven supplied further-reading references", () => {
+    const hrefs = healthCheck.furtherReading.groups.flatMap((group) => group.references.map((ref) => ref.href));
+    expect(hrefs).toHaveLength(11);
+    expect(new Set(hrefs).size).toBe(11);
   });
 });

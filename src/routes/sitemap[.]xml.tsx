@@ -11,6 +11,7 @@ const PATHS = [
   "/website-redesign",
   "/workflow-automation",
   "/resources/choosing-a-small-business-storefront",
+  "/resources/website-health-check",
 ] as const;
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
