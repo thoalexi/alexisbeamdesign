@@ -71,10 +71,6 @@
   --border: oklch(0.254 0 0 / 14%);
   --input: oklch(0.254 0 0 / 22%);
   --ring: oklch(0.53 0.04 215);
-  --hero-cta-charcoal: oklch(0.254 0 0);
-  --hero-cta-ivory: oklch(0.974 0.007 85);
-  --hero-cta-sand: oklch(0.94 0.009 85);
-  --hero-cta-sand-active: color-mix(in oklab, var(--hero-cta-sand) 90%, var(--hero-cta-charcoal));
 }
 
 @layer base {
@@ -163,54 +159,6 @@
   background-repeat: no-repeat;
   transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   &:hover, &:focus-visible { background-size: 100% 1px; }
-}
-
-/* Only the opening CTA pair uses this two-part treatment. */
-#top .hero-project-cta {
-  background: var(--hero-cta-charcoal);
-  color: var(--hero-cta-ivory);
-  transition: none;
-}
-#top .hero-project-square {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 100%;
-  flex-shrink: 0;
-  background: var(--hero-cta-sand);
-  color: var(--hero-cta-charcoal);
-}
-#top .hero-project-arrow {
-  display: inline-block;
-  transition: transform 180ms ease-out;
-}
-#top .hero-project-cta:is(:hover, :focus-visible) .hero-project-arrow { transform: translateX(5px); }
-#top .hero-booking-cta { color: var(--hero-cta-charcoal); }
-#top .hero-booking-label { position: relative; }
-#top .hero-booking-label::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(.12);
-  transform-origin: left;
-  transition: transform 180ms ease-out;
-}
-#top .hero-booking-cta:is(:hover, :focus-visible) .hero-booking-label::after { transform: scaleX(1); }
-#top .hero-ctas a:focus-visible {
-  outline: 2px solid var(--hero-cta-charcoal);
-  outline-offset: 4px;
-  box-shadow: 0 0 0 2px var(--hero-cta-ivory);
-}
-@media (prefers-reduced-motion: reduce) {
-  #top .hero-project-arrow,
-  #top .hero-booking-label::after { transition: none; transform: none; }
-  #top .hero-project-cta:is(:hover, :focus-visible) .hero-project-arrow { transform: none; }
-  #top .hero-project-cta:is(:hover, :focus-visible) .hero-project-square { background: var(--hero-cta-sand-active); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
