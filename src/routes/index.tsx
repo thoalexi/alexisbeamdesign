@@ -5,6 +5,7 @@ import { Header, Wordmark } from "@/components/site/Header";
 import { Reveal } from "@/components/site/Reveal";
 import { ContactForm } from "@/components/site/ContactForm";
 import { BookingLink } from "@/components/site/BookingLink";
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { projects, type Project } from "@/data/projects";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
@@ -120,12 +121,15 @@ function Hero() {
           <div className="rise space-y-4 text-lg leading-relaxed text-muted-foreground md:col-span-7 md:col-start-6" style={{ animationDelay: "420ms" }}>
             <p className="hero-support max-w-xl text-foreground">{homepageCopy.opening}</p>
             <p className="max-w-xl font-sans text-sm leading-relaxed md:text-base">{homepageCopy.intro}</p>
-            <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-              <a href="#contact" className="site-cta group inline-flex min-h-12 items-center justify-center gap-3 bg-foreground px-7 py-4 text-sm text-background transition-colors duration-300 hover:bg-accent">
-                {inquiryCopy.primaryCta} <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </a>
-              <BookingLink placement="opening" className="link-underline self-start py-3 text-sm text-foreground sm:self-auto">
-                {inquiryCopy.bookingCta} →
+            <div className="hero-ctas flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+              <Button asChild variant="ghost" className="hero-project-cta h-12 gap-0 rounded-none p-0 font-normal shadow-none">
+                <a href="#contact">
+                  <span className="hero-project-label px-6">{inquiryCopy.primaryCta}</span>{" "}
+                  <span aria-hidden="true" className="hero-project-square"><span className="hero-project-arrow">→</span></span>
+                </a>
+              </Button>
+              <BookingLink placement="opening" className="hero-booking-cta inline-flex min-h-12 items-center py-3 text-sm">
+                <span className="hero-booking-label">{inquiryCopy.bookingCta}</span>
               </BookingLink>
             </div>
           </div>
