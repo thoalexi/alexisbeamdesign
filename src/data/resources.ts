@@ -187,7 +187,6 @@ export const healthCheck = {
   },
   slots: {
     abDemo: "[SLOT: Interactive A/B demonstration — built in Round 4]",
-    assessment: "[SLOT: Interactive assessment — built in Round 2]",
     results: "[SLOT: Results and action plan — built in Round 3]",
     emailSignup: "[SLOT: Optional email signup — built in Round 4]",
   },

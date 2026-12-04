@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
+import { Assessment } from "@/components/assessment/Assessment";
+import { AssessmentResultsPlaceholder } from "@/components/assessment/AssessmentResultsPlaceholder";
 import { healthCheck as page } from "@/data/resources";
+import { websiteHealthCheck } from "@/data/website-health-check";
 import headshot from "@/assets/alexis-headshot.png.asset.json";
 
 const HOME_URL = "https://alexisbeamdesign.com/";
@@ -85,7 +88,7 @@ function HealthCheckPage() {
       <Header />
       <main id="main">
         <article>
-          <header className="personality-hero px-6 pb-16 pt-44 md:px-10 md:pb-20 md:pt-52">
+          <header className="personality-hero relative overflow-hidden px-6 pb-16 pt-44 md:px-10 md:pb-20 md:pt-52">
             <div className={column}>
               <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
                 <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -172,8 +175,12 @@ function HealthCheckPage() {
             <p className="mt-6 text-lg leading-relaxed text-foreground/85">{page.before.note}</p>
           </Section>
 
-          <Slot id="assessment" number={5} label={page.slots.assessment} />
-          <Slot id="results" number={6} label={page.slots.results} />
+          <Section id="assessment" number={5} labelledBy="assessment-heading">
+            <Assessment config={websiteHealthCheck} headingId="assessment-heading" resultsId="results" />
+          </Section>
+          <Section id="results" number={6}>
+            <AssessmentResultsPlaceholder config={websiteHealthCheck} pendingLabel={page.slots.results} />
+          </Section>
           <Slot id="email-signup" number={7} label={page.slots.emailSignup} />
 
           <Section id="limitations" number={8} labelledBy="limitations-heading">
