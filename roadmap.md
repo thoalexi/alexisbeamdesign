@@ -15,3 +15,4 @@
 - [x] Add temporary homepage Christmas styling from the brief and uploaded moodboard, controlled by one setting.
 - [x] Verify desktop/mobile lights, menu, unchanged CTAs and inquiry form behavior; leave unpublished.
 - [x] Drape smaller seasonal strands around the About portrait and inquiry form without obscuring the photo, labels or controls.
+- [x] Remove the "§ 01"-style section markers from the Website Health Check page.

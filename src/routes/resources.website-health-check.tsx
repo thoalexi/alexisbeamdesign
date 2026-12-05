@@ -61,12 +61,11 @@ const heading = "font-serif text-3xl leading-tight md:text-[2.5rem]";
 const textLink =
   "text-foreground underline decoration-accent underline-offset-4 transition-colors duration-300 hover:decoration-foreground";
 
-/** A numbered article section with a thin rule; numbers follow page order so later rounds keep them. */
-function Section({ id, number, children, labelledBy }: { id: string; number: number; children: ReactNode; labelledBy?: string }) {
+/** An article section with a thin rule above it. */
+function Section({ id, children, labelledBy }: { id: string; children: ReactNode; labelledBy?: string }) {
   return (
     <section id={id} aria-labelledby={labelledBy} className="px-6 md:px-10">
-      <div className={`${column} border-t border-foreground/20 pb-16 pt-6 md:pb-20`}>
-        <p aria-hidden="true" className="eyebrow mb-8 text-muted-foreground print:hidden">§ {String(number).padStart(2, "0")}</p>
+      <div className={`${column} border-t border-foreground/20 pb-16 pt-14 md:pb-20 md:pt-16`}>
         {children}
       </div>
     </section>
@@ -74,9 +73,9 @@ function Section({ id, number, children, labelledBy }: { id: string; number: num
 }
 
 /** Visible placeholder for a part built in a later round. */
-function Slot({ id, number, label }: { id: string; number: number; label: string }) {
+function Slot({ id, label }: { id: string; label: string }) {
   return (
-    <Section id={id} number={number}>
+    <Section id={id}>
       <p className="border border-dashed border-foreground/40 px-5 py-8 text-center text-sm text-muted-foreground">{label}</p>
     </Section>
   );
@@ -123,7 +122,7 @@ function HealthCheckPage() {
             </div>
           </header>
 
-          <Section id="introduction" number={1}>
+          <Section id="introduction">
             <div className={prose}>
               {page.introduction.map((p, i) => (
                 <p key={p} className={i === 0 ? "font-serif text-2xl leading-snug text-foreground md:text-3xl" : undefined}>{p}</p>
@@ -131,7 +130,7 @@ function HealthCheckPage() {
             </div>
           </Section>
 
-          <Section id="how-it-works" number={2} labelledBy="how-it-works-heading">
+          <Section id="how-it-works" labelledBy="how-it-works-heading">
             <h2 id="how-it-works-heading" className={heading}>{page.friction.heading}</h2>
             <div className={`${prose} mt-8`}>
               {page.friction.lead.map((p) => <p key={p}>{p}</p>)}
@@ -152,9 +151,9 @@ function HealthCheckPage() {
             </div>
           </Section>
 
-          <Slot id="ab-demo" number={3} label={page.slots.abDemo} />
+          <Slot id="ab-demo" label={page.slots.abDemo} />
 
-          <Section id="before-you-begin" number={4} labelledBy="before-you-begin-heading">
+          <Section id="before-you-begin" labelledBy="before-you-begin-heading">
             <h2 id="before-you-begin-heading" className={heading}>{page.before.heading}</h2>
             <ul className="mt-8 space-y-4 text-lg leading-relaxed text-foreground/85">
               {page.before.steps.map((step) => (
@@ -177,16 +176,16 @@ function HealthCheckPage() {
           </Section>
 
           <AssessmentProvider config={websiteHealthCheck}>
-            <Section id="assessment" number={5} labelledBy="assessment-heading">
+            <Section id="assessment" labelledBy="assessment-heading">
               <Assessment headingId="assessment-heading" />
             </Section>
-            <Section id="results" number={6} labelledBy="results-heading">
+            <Section id="results" labelledBy="results-heading">
               <AssessmentResults headingId="results-heading" assessmentId="assessment" />
             </Section>
           </AssessmentProvider>
-          <Slot id="email-signup" number={7} label={page.slots.emailSignup} />
+          <Slot id="email-signup" label={page.slots.emailSignup} />
 
-          <Section id="limitations" number={8} labelledBy="limitations-heading">
+          <Section id="limitations" labelledBy="limitations-heading">
             <h2 id="limitations-heading" className={heading}>{page.limitations.heading}</h2>
             <div className={`${prose} mt-8`}>
               {page.limitations.text.map((p) => <p key={p}>{p}</p>)}
@@ -199,7 +198,6 @@ function HealthCheckPage() {
 
           <section id="website-diagnosis" aria-labelledby="website-diagnosis-heading" className="border-y border-foreground/15 bg-secondary px-6 py-16 text-secondary-foreground md:px-10 md:py-24">
             <div className={column}>
-              <p aria-hidden="true" className="eyebrow mb-8 text-muted-foreground">§ 09</p>
               <h2 id="website-diagnosis-heading" className={heading}>{page.diagnosis.heading}</h2>
               <div className={`${prose} mt-8`}>
                 {page.diagnosis.text.map((p) => <p key={p}>{p}</p>)}
@@ -239,7 +237,6 @@ function HealthCheckPage() {
 
           <section id="author" aria-labelledby="author-heading" className="px-6 md:px-10">
             <div className={`${column} pb-16 pt-16 md:pb-20 md:pt-20`}>
-              <p aria-hidden="true" className="eyebrow mb-8 text-muted-foreground">§ 10</p>
               <div className="grid gap-6 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-8">
                 <img
                   src={headshot.url}
@@ -261,7 +258,7 @@ function HealthCheckPage() {
             </div>
           </section>
 
-          <Section id="further-reading" number={11} labelledBy="further-reading-heading">
+          <Section id="further-reading" labelledBy="further-reading-heading">
             <h2 id="further-reading-heading" className={heading}>{page.furtherReading.heading}</h2>
             <p className="mt-8 text-lg leading-relaxed text-foreground/85">{page.furtherReading.intro}</p>
             <div className="mt-10 border-t border-foreground/15">
