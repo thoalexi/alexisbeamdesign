@@ -719,3 +719,34 @@ html[data-theme="classic"] .seasonal-homepage footer { border-top: 1px solid var
   html[data-theme="classic"] .seasonal-homepage .personality-hero { padding-top: 24rem; }
   html[data-theme="classic"] .seasonal-homepage .hero-heading { font-size: 8rem; }
 }
+
+/* Assessment results. Area bars pair tone with pattern, so they read without color. */
+.assessment-bar-yes { background: var(--foreground); }
+.assessment-bar-no { background: repeating-linear-gradient(135deg, var(--foreground) 0 2px, transparent 2px 6px); }
+.assessment-bar-not-sure { background: radial-gradient(circle, var(--foreground) 1px, transparent 1.5px) 0 0 / 6px 6px; }
+
+/* Printing a page that shows assessment results (.print-report) produces a report: black on white,
+   only the results, the limitations text and the .print-only lines. Other pages print as usual. */
+@media print {
+  @page { margin: 18mm 16mm; }
+  html:has(.print-report) {
+    font-size: 10.67pt; /* text-lg prints at 12pt, text-base at about 10.7pt */
+    --background: #fff !important;
+    --foreground: #000 !important;
+    --muted-foreground: #000 !important;
+    --accent: #000 !important;
+  }
+  html:has(.print-report) body { background: #fff !important; color: #000 !important; }
+  html:has(.print-report) :is(body, main, article, section)::before,
+  html:has(.print-report) :is(body, main, article, section)::after { display: none !important; }
+  html:has(.print-report) :is(.site-header, footer, dialog),
+  html:has(.print-report) article > :not(#results, #limitations, .print-only) { display: none !important; }
+  html:has(.print-report) .print-only { display: block !important; }
+  html:has(.print-report) main * { color: #000 !important; background: none !important; box-shadow: none !important; text-shadow: none !important; opacity: 1 !important; transform: none !important; }
+  html:has(.print-report) main :is(h2, h3, h4, h5) { font-family: "Cormorant Garamond", Georgia, serif !important; break-after: avoid; }
+  html:has(.print-report) article > :is(section, .print-only) { padding: 0 !important; }
+  html:has(.print-report) article > section > div { max-width: none !important; border: 0 !important; padding: 0 0 1.5rem !important; }
+  html:has(.print-report) .print-report > :first-child + * { margin-top: 1.5rem !important; }
+  html:has(.print-report) :is(.plan-item, .print-keep, [role="note"], #limitations) { break-inside: avoid; }
+  html:has(.print-report) .print-plan { break-before: page; margin-top: 0 !important; }
+}

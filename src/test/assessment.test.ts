@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { websiteHealthCheck as config } from "@/data/website-health-check";
-import { describeUnanswered, getScoreRange, getUnansweredQuestionIds, scoreAssessment, type Answer, type Answers } from "@/lib/assessment";
-import { getStorageKey, loadAnswers, saveAnswers } from "@/lib/assessment-storage";
+import { buildActionPlan, describeUnanswered, getScoreRange, getUnansweredQuestionIds, scoreAssessment, type Answer, type Answers } from "@/lib/assessment";
+import { clearAnswers, getStorageKey, loadAnswers, loadUpdatedAt, saveAnswers } from "@/lib/assessment-storage";
 
 const ids = config.questions.map((question) => question.id);
 const all = (value: Answer, overrides: Record<string, Answer> = {}): Answers => ({
@@ -17,7 +17,23 @@ describe("Website Health Check configuration", () => {
     expect(config.sections.map((section) => config.questions.filter((question) => question.sectionId === section.id).length)).toEqual([3, 2, 2, 2, 2, 2, 2]);
     expect(config.questions.filter((question) => question.critical).map((question) => question.id)).toEqual(["q7", "q10", "q11"]);
     expect(config.id).toBe("website_health_check");
-    expect(config.recommendations).toEqual({});
+  });
+
+  it("has a recommendation with a title, why, no and notSure text for every question, each in one action group", () => {
+    for (const id of ids) {
+      const recommendation = config.recommendations[id];
+      for (const field of ["title", "why", "no", "notSure"] as const) {
+        expect([id, field, (recommendation?.[field] ?? "").trim().length > 0]).toEqual([id, field, true]);
+      }
+    }
+    expect(Object.keys(config.recommendations).sort()).toEqual([...ids].sort());
+    expect(config.actionGroups.map((group) => group.questionIds)).toEqual([
+      ["q7", "q10", "q11"],
+      ["q6", "q14", "q15"],
+      ["q1", "q2", "q3", "q4", "q5"],
+      ["q8", "q9"],
+      ["q12", "q13"],
+    ]);
   });
 });
 
@@ -92,6 +108,44 @@ describe("Assessment scoring", () => {
   });
 });
 
+describe("Action plan", () => {
+  it("is empty and marked all yes when every answer is Yes", () => {
+    expect(buildActionPlan(all("yes"), config)).toEqual({ allYes: true, groups: [] });
+  });
+
+  it("lists a confirmed problem before an unverified item in the first group", () => {
+    const plan = buildActionPlan(all("yes", { q7: "no", q10: "not_sure" }), config);
+    expect(plan.allYes).toBe(false);
+    expect(plan.groups).toHaveLength(1);
+    expect(plan.groups[0]).toMatchObject({ number: 1, title: "Verify or fix essential customer actions" });
+    expect(plan.groups[0]?.items.map((item) => [item.questionId, item.label])).toEqual([
+      ["q7", "Problem identified"],
+      ["q10", "Not yet verified"],
+    ]);
+    expect(plan.groups[0]?.items[0]?.text).toBe(config.recommendations["q7"]?.no);
+    expect(plan.groups[0]?.items[1]?.text).toBe(config.recommendations["q10"]?.notSure);
+  });
+
+  it("puts No before Not sure even when the Not sure question comes first", () => {
+    const plan = buildActionPlan(all("yes", { q7: "not_sure", q11: "no", q13: "no" }), config);
+    expect(plan.groups.map((group) => [group.number, group.items.map((item) => item.questionId)])).toEqual([
+      [1, ["q11", "q7"]],
+      [5, ["q13"]],
+    ]);
+  });
+
+  it("labels nothing as a problem when the answers are only Not sure", () => {
+    const items = buildActionPlan(all("not_sure"), config).groups.flatMap((group) => group.items);
+    expect(items).toHaveLength(15);
+    expect(items.some((item) => item.label === "Problem identified" || item.status === "problem")).toBe(false);
+    expect(buildActionPlan(all("not_sure"), config).allYes).toBe(false);
+  });
+
+  it("does not call an unfinished assessment all yes", () => {
+    expect(buildActionPlan(all("yes", { q9: null }), config)).toEqual({ allYes: false, groups: [] });
+  });
+});
+
 describe("Saved assessment progress", () => {
   const memory = () => {
     const items = new Map<string, string>();
@@ -112,6 +166,16 @@ describe("Saved assessment progress", () => {
       updatedAt: "2026-12-04T12:00:00.000Z",
     });
     expect(loadAnswers(storage, config)).toEqual({ q1: "yes", q2: "not_sure" });
+  });
+
+  it("clears the saved answers when starting over", () => {
+    const storage = memory();
+    saveAnswers(storage, all("yes"), config, new Date("2026-12-02T15:00:00Z"));
+    expect(loadUpdatedAt(storage, config)?.toISOString()).toBe("2026-12-02T15:00:00.000Z");
+    clearAnswers(storage, config);
+    expect(storage.items.has(getStorageKey(config))).toBe(false);
+    expect(loadAnswers(storage, config)).toEqual({});
+    expect(loadUpdatedAt(storage, config)).toBeNull();
   });
 
   it("ignores progress saved by another version", () => {

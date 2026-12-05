@@ -30,6 +30,12 @@ export type AssessmentQuestionConfig = {
 
 export type ScoreRange = { min: number; max: number; label: string; text: string };
 
+/** What to suggest for one question; `no` and `notSure` match the visitor's answer. */
+export type Recommendation = { title: string; why: string; no: string; notSure: string };
+
+/** An action-plan group; groups and their questions are shown in the order listed. */
+export type ActionGroupConfig = { id: string; title: string; questionIds: readonly string[] };
+
 export type AssessmentConfig = {
   id: string;
   storageVersion: number;
@@ -37,8 +43,9 @@ export type AssessmentConfig = {
   sections: readonly AssessmentSectionConfig[];
   questions: readonly AssessmentQuestionConfig[];
   ranges: readonly ScoreRange[];
-  /** Keyed by question id. Filled when the results are built. */
-  recommendations: Readonly<Record<string, unknown>>;
+  /** Keyed by question id. */
+  recommendations: Readonly<Record<string, Recommendation>>;
+  actionGroups: readonly ActionGroupConfig[];
   ui: {
     heading: string;
     progress: string;
@@ -48,8 +55,37 @@ export type AssessmentConfig = {
     incompleteOne: string;
     incompleteMany: string;
     goToQuestion: string;
-    resultsPlaceholder: string;
-    resultsScore: string;
+    results: {
+      heading: string;
+      pending: string;
+      ready: string;
+      score: string;
+      scoreSpoken: string;
+      countYes: string;
+      countNoOne: string;
+      countNoMany: string;
+      countNotSure: string;
+      importantLabel: string;
+      criticalNo: { title: string; text: string };
+      criticalNotSure: { title: string; text: string };
+      byAreaHeading: string;
+      areaCounts: string;
+      planHeading: string;
+      planIntro: string;
+      problemLabel: string;
+      unverifiedLabel: string;
+      whyLabel: string;
+      allYes: { title: string; text: readonly string[] };
+      review: string;
+      print: string;
+      startOver: string;
+      confirmText: string;
+      confirm: string;
+      cancel: string;
+      printBrand: string;
+      printTitle: string;
+      printCompleted: string;
+    };
   };
 };
 
@@ -163,4 +199,44 @@ export function describeUnanswered(answers: Answers, config: AssessmentConfig = 
   if (last === undefined) return "";
   if (numbers.length === 1) return fillTemplate(config.ui.incompleteOne, { numbers: last });
   return fillTemplate(config.ui.incompleteMany, { numbers: `${numbers.slice(0, -1).join(", ")} and ${last}` });
+}
+
+export type ActionPlanItem = {
+  questionId: string;
+  status: "problem" | "unverified";
+  label: string;
+  title: string;
+  text: string;
+  why: string;
+};
+
+export type ActionPlanGroup = { id: string; number: number; title: string; items: ActionPlanItem[] };
+
+export type ActionPlan = {
+  /** True only when every question is answered Yes. */
+  allYes: boolean;
+  /** Groups with at least one item, in config order; numbers stay fixed when a group is left out. */
+  groups: ActionPlanGroup[];
+};
+
+/** Recommendations for No and Not sure answers only: confirmed problems first, then unverified items. */
+export function buildActionPlan(answers: Answers, config: AssessmentConfig = websiteHealthCheck): ActionPlan {
+  const labels = config.ui.results;
+  const groups: ActionPlanGroup[] = [];
+  config.actionGroups.forEach((group, index) => {
+    const problems: ActionPlanItem[] = [];
+    const unverified: ActionPlanItem[] = [];
+    for (const questionId of group.questionIds) {
+      const answer = getAnswer(answers, questionId);
+      const recommendation = config.recommendations[questionId];
+      if (!recommendation) continue;
+      const { title, why } = recommendation;
+      if (answer === "no") problems.push({ questionId, status: "problem", label: labels.problemLabel, title, text: recommendation.no, why });
+      if (answer === "not_sure") unverified.push({ questionId, status: "unverified", label: labels.unverifiedLabel, title, text: recommendation.notSure, why });
+    }
+    const items = [...problems, ...unverified];
+    if (items.length > 0) groups.push({ id: group.id, number: index + 1, title: group.title, items });
+  });
+  const allYes = config.questions.length > 0 && config.questions.every((question) => getAnswer(answers, question.id) === "yes");
+  return { allYes, groups };
 }

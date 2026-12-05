@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Assessment } from "@/components/assessment/Assessment";
-import { AssessmentResultsPlaceholder } from "@/components/assessment/AssessmentResultsPlaceholder";
+import { AssessmentProvider } from "@/components/assessment/AssessmentProvider";
+import { AssessmentResults } from "@/components/assessment/AssessmentResults";
 import { healthCheck as page } from "@/data/resources";
 import { websiteHealthCheck } from "@/data/website-health-check";
 import headshot from "@/assets/alexis-headshot.png.asset.json";
@@ -65,7 +66,7 @@ function Section({ id, number, children, labelledBy }: { id: string; number: num
   return (
     <section id={id} aria-labelledby={labelledBy} className="px-6 md:px-10">
       <div className={`${column} border-t border-foreground/20 pb-16 pt-6 md:pb-20`}>
-        <p aria-hidden="true" className="eyebrow mb-8 text-muted-foreground">§ {String(number).padStart(2, "0")}</p>
+        <p aria-hidden="true" className="eyebrow mb-8 text-muted-foreground print:hidden">§ {String(number).padStart(2, "0")}</p>
         {children}
       </div>
     </section>
@@ -175,12 +176,14 @@ function HealthCheckPage() {
             <p className="mt-6 text-lg leading-relaxed text-foreground/85">{page.before.note}</p>
           </Section>
 
-          <Section id="assessment" number={5} labelledBy="assessment-heading">
-            <Assessment config={websiteHealthCheck} headingId="assessment-heading" resultsId="results" />
-          </Section>
-          <Section id="results" number={6}>
-            <AssessmentResultsPlaceholder config={websiteHealthCheck} pendingLabel={page.slots.results} />
-          </Section>
+          <AssessmentProvider config={websiteHealthCheck}>
+            <Section id="assessment" number={5} labelledBy="assessment-heading">
+              <Assessment headingId="assessment-heading" />
+            </Section>
+            <Section id="results" number={6} labelledBy="results-heading">
+              <AssessmentResults headingId="results-heading" assessmentId="assessment" />
+            </Section>
+          </AssessmentProvider>
           <Slot id="email-signup" number={7} label={page.slots.emailSignup} />
 
           <Section id="limitations" number={8} labelledBy="limitations-heading">
@@ -189,6 +192,10 @@ function HealthCheckPage() {
               {page.limitations.text.map((p) => <p key={p}>{p}</p>)}
             </div>
           </Section>
+          {/* Printed with the results only; styles.css shows it when a report is on the page. */}
+          <p className="print-only hidden px-6 md:px-10">
+            {page.diagnosis.printLabel} {page.diagnosis.primary.href}
+          </p>
 
           <section id="website-diagnosis" aria-labelledby="website-diagnosis-heading" className="border-y border-foreground/15 bg-secondary px-6 py-16 text-secondary-foreground md:px-10 md:py-24">
             <div className={column}>

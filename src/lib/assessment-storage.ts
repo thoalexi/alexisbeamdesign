@@ -80,3 +80,22 @@ export function saveAnswers(storage: WritableStorage | null, answers: Answers, c
     // Storage is full or blocked; progress stays in memory for this visit.
   }
 }
+
+/** When the saved answers last changed, or null when nothing usable is saved. */
+export function loadUpdatedAt(storage: ReadableStorage | null, config: AssessmentConfig): Date | null {
+  if (!storage) return null;
+  try {
+    const saved: unknown = JSON.parse(storage.getItem(getStorageKey(config)) ?? "null");
+    if (typeof saved !== "object" || saved === null) return null;
+    const value = (saved as Record<string, unknown>)["updatedAt"];
+    const date = typeof value === "string" ? new Date(value) : null;
+    return date && !Number.isNaN(date.getTime()) ? date : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Removes the saved answers ("Start over"). */
+export function clearAnswers(storage: ReadableStorage | null, config: AssessmentConfig): void {
+  if (storage) discard(storage, getStorageKey(config));
+}

@@ -82,7 +82,7 @@ export const storefrontGuide = {
 
 /**
  * Website Health Check (round 1 of 4: page structure and static copy).
- * Copy is supplied by Alexis: keep it word for word. The four slots are filled in later rounds;
+ * Copy is supplied by Alexis: keep it word for word. The remaining slots are filled in later rounds;
  * section ids are stable so those rounds and in-page links can target them.
  */
 export type ReadingReference = { title: string; href: string; authors: string; journal?: string; detail?: string };
@@ -187,7 +187,6 @@ export const healthCheck = {
   },
   slots: {
     abDemo: "[SLOT: Interactive A/B demonstration — built in Round 4]",
-    results: "[SLOT: Results and action plan — built in Round 3]",
     emailSignup: "[SLOT: Optional email signup — built in Round 4]",
   },
   before: {
@@ -241,6 +240,8 @@ export const healthCheck = {
     ],
     primary: { label: "Get My Website Diagnosis", href: "https://websiteaudit.alexisbeamdesign.com", cta: "website-diagnosis" },
     secondary: { label: "Learn more about Alexis Beam Design" },
+    /** Printed on the results report, followed by the full address as plain text. */
+    printLabel: "Website Diagnosis:",
   },
   author: {
     heading: "Written by Alexis Beam, PhD",
