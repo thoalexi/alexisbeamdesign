@@ -1,18 +1,13 @@
-- [x] Simplify opening and consolidate homepage invitations, preserving portfolio and bio.
-- [x] Add factual service FAQs and consistent unnumbered process; adjust mobile About heading.
-- [x] Verify desktop/mobile navigation, quote selection, safe invalid forms, existing tests and preview diagnostics.
-- [x] Report changed files, preview URL, commit status and unverified inbox delivery.
-- [x] Refine shared typography and homepage text hierarchy without changing content or palette.
-- [x] Review all five content pages at the seven requested widths and check existing tests.
-- [x] Service-page FAQs use the homepage accordion design, keep service questions, link to all FAQs; FAQ in main menu.
-- [x] Align inquiry CTAs, short form, five-step process, and relevant FAQs without redesigning.
-- [x] Preserve inquiry storage, alerts, spam protection, historical data, and analytics; test desktop/mobile paths.
-- [x] Report quote-path availability and integration verification limits; do not publish.
-- [x] Add shared Services dropdown and direct footer links, preserving destinations.
-- [x] Reorder homepage, consolidate portal into process, and clarify inquiry choices.
-- [x] Verify desktop/mobile and keyboard navigation, direct service arrivals, and anchor clearance; leave unpublished.
-- [x] Add WebsiteAuditor's audit banner now without a start timer; verify preview and leave publishing to the user at 9 a.m.
-- [x] Add temporary homepage Christmas styling from the brief and uploaded moodboard, controlled by one setting.
-- [x] Verify desktop/mobile lights, menu, unchanged CTAs and inquiry form behavior; leave unpublished.
-- [x] Drape smaller seasonal strands around the About portrait and inquiry form without obscuring the photo, labels or controls.
-- [x] Remove the "§ 01"-style section markers from the Website Health Check page.
+# Roadmap — Round 6: Website Health Check Integration
+
+- [x] 1. Resources navigation item (desktop + mobile), free self-assessment vs. $125 paid review clearly distinct
+- [x] 2. Compact editorial homepage section after the services section
+- [x] 3. Contextual links
+  - [x] Website Design service page
+  - [x] Paid Website Diagnosis page — skipped this round at the owner's request
+  - [x] Health Check under Resources in the footer
+- [x] 4. Analytics: entry-point links use the CTA convention with placement parameters; preview/dev suppressed; debug opt-in kept
+- [x] 5. Shared component fixes: Retro footer contrast, personality name clipping at 320px, logo accessible name
+- [x] 6. Resource-specific Open Graph image, on-brand, no stock or AI illustration
+- [x] Tests + verification across all four personalities and responsive breakpoints
+- Do not publish. — not published.

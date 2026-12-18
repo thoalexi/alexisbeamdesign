@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { clientPortalUrl, inquiryCopy, navLinks, serviceNavigation } from "@/data/site";
+import { clientPortalUrl, inquiryCopy, navLinks, resourcesNavigation, serviceNavigation } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { ThemeSelector } from "@/components/site/ThemeSelector";
 import { ServiceNavigationLink } from "@/components/site/ServiceNavigationLink";
+import { ResourceNavigationLink } from "@/components/site/ResourceNavigationLink";
 import { AuditBanner } from "@/components/site/AuditBanner";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
@@ -21,8 +22,9 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const closeMobile = () => { setOpen(false); setServicesOpen(false); };
+  const closeMobile = () => { setOpen(false); setServicesOpen(false); setResourcesOpen(false); };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -38,6 +40,7 @@ export function Header() {
       if (event.key !== "Escape" || !open) return;
       setOpen(false);
       setServicesOpen(false);
+      setResourcesOpen(false);
       menuButton.current?.focus();
     };
     window.addEventListener("keydown", escape);
@@ -53,7 +56,7 @@ export function Header() {
     >
       <AuditBanner />
       <nav aria-label="Main" className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-        <Link to="/" aria-label="alexis beam, back to top" onClick={closeMobile}>
+        <Link to="/" aria-label="alexis beam design." onClick={closeMobile}>
           <Wordmark />
         </Link>
         <div className="hidden items-center gap-5 xl:flex">
@@ -71,6 +74,21 @@ export function Header() {
                       {serviceNavigation.map((item) => (
                         <DropdownMenuItem key={item.label} asChild className="cursor-pointer rounded-none px-3 py-3">
                           <ServiceNavigationLink item={item} />
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : l.id === "resources" ? (
+                  <DropdownMenu modal={false}>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="h-auto rounded-none p-0 pb-0.5 font-normal text-foreground/80 hover:bg-transparent hover:text-foreground focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+                        Resources <ChevronDown aria-hidden="true" className="size-3.5" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" sideOffset={16} className="w-80 rounded-none border-foreground/15 bg-background p-2 text-foreground">
+                      {resourcesNavigation.map((item) => (
+                        <DropdownMenuItem key={item.label} asChild className="cursor-pointer rounded-none px-3 py-3">
+                          <ResourceNavigationLink item={item} placement="header_navigation" />
                         </DropdownMenuItem>
                       ))}
                     </DropdownMenuContent>
@@ -119,12 +137,22 @@ export function Header() {
             <li key={l.id} className="rise" style={{ animationDelay: `${i * 60}ms` }}>
               {l.id === "services" ? (
                 <>
-                  <Button variant="ghost" aria-label="Services" aria-expanded={servicesOpen} aria-controls="mobile-services" onClick={() => setServicesOpen((value) => !value)} className="flex h-auto w-full justify-start gap-4 rounded-none border-b px-0 py-4 font-serif text-4xl font-normal hover:bg-transparent">
+                  <Button variant="ghost" aria-label="Services" aria-expanded={servicesOpen} aria-controls="mobile-services" onClick={() => setServicesOpen((value) => !value)} className="flex h-auto w-full justify-start gap-4 rounded-none border-b px-0 py-4 font-serif text-4xl font-normal hover:bg-transparent hover:text-foreground">
                     <span className="eyebrow text-muted-foreground">01</span>
                     Services <ChevronDown aria-hidden="true" className={cn("ml-auto transition-transform", servicesOpen && "rotate-180")} />
                   </Button>
                   <ul id="mobile-services" hidden={!servicesOpen} className="space-y-1 border-b py-3 pl-8">
                     {serviceNavigation.map((item) => <li key={item.label}><ServiceNavigationLink item={item} onClick={closeMobile} className="block py-3 text-sm text-foreground/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" /></li>)}
+                  </ul>
+                </>
+              ) : l.id === "resources" ? (
+                <>
+                  <Button variant="ghost" aria-label="Resources" aria-expanded={resourcesOpen} aria-controls="mobile-resources" onClick={() => setResourcesOpen((value) => !value)} className="flex h-auto w-full justify-start gap-4 rounded-none border-b px-0 py-4 font-serif text-4xl font-normal hover:bg-transparent hover:text-foreground">
+                    <span className="eyebrow text-muted-foreground">0{i + 1}</span>
+                    Resources <ChevronDown aria-hidden="true" className={cn("ml-auto transition-transform", resourcesOpen && "rotate-180")} />
+                  </Button>
+                  <ul id="mobile-resources" hidden={!resourcesOpen} className="space-y-1 border-b py-3 pl-8">
+                    {resourcesNavigation.map((item) => <li key={item.label}><ResourceNavigationLink item={item} placement="mobile_navigation" onClick={closeMobile} className="block py-3 text-sm text-foreground/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" /></li>)}
                   </ul>
                 </>
               ) : <Link to="/" hash={l.id} onClick={closeMobile} className="flex items-baseline gap-4 border-b py-4 font-serif text-4xl">

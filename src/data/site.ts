@@ -17,10 +17,14 @@ export const homepageCopy = {
 
 export const navLinks = [
   { id: "services", label: "Services" },
+  { id: "resources", label: "Resources" },
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "faq", label: "FAQ" },
 ] as const;
+
+/** Footer quick links: in-page anchors only, so the Resources pages stay out of this list. */
+export const footerAnchorLinks = navLinks.filter((l) => l.id !== "resources");
 
 /** Leave null until real details exist — links are hidden when null. */
 export const socials = {
@@ -101,6 +105,16 @@ export const serviceNavigation: ServiceDestination[] = [
   { label: "Website Redesign", to: "/website-redesign" },
   { label: "Workflow Automation", to: "/workflow-automation" },
   { label: "Website Diagnosis · $125", url: websiteDiagnosis.url },
+];
+
+export type ResourceDestination =
+  | { label: string; note: string; to: "/resources/website-health-check"; url?: never }
+  | { label: string; note: string; url: string; to?: never };
+
+/** Free self-assessment and paid professional review, kept visibly distinct. */
+export const resourcesNavigation: ResourceDestination[] = [
+  { label: "Website Health Check", note: "Free self-assessment · 15 questions", to: "/resources/website-health-check" },
+  { label: "Website Diagnosis", note: "$125 professional review", url: websiteDiagnosis.url },
 ];
 
 export const steps = [

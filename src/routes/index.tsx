@@ -11,8 +11,10 @@ import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { ServiceNavigationLink } from "@/components/site/ServiceNavigationLink";
 import { ChristmasLights, ChristmasPaper } from "@/components/site/ChristmasLights";
 import { seasonalHomepageEnabled } from "@/data/seasonal";
-import { clientPortalUrl, faqIntro, faqs, homepageCopy, inquiryCopy, navLinks, portal, serviceNavigation, serviceOptions, services, socials, steps, websiteDiagnosis } from "@/data/site";
+import { clientPortalUrl, faqIntro, faqs, footerAnchorLinks, homepageCopy, inquiryCopy, portal, resourcesNavigation, serviceNavigation, serviceOptions, services, socials, steps, websiteDiagnosis } from "@/data/site";
 import { preselectService, servicePages } from "@/data/services";
+import { healthCheck, healthCheckPath } from "@/data/resources";
+import { ResourceNavigationLink } from "@/components/site/ResourceNavigationLink";
 import { cn } from "@/lib/utils";
 import headshot from "@/assets/alexis-headshot.png.asset.json";
 
@@ -68,6 +70,7 @@ function Home() {
       <main id="main">
         <Hero />
         <Services />
+        <HealthCheckPromo />
         <Work />
         <About />
         <Process />
@@ -358,6 +361,38 @@ function Services() {
   );
 }
 
+/* ---------- Website Health Check ---------- */
+function HealthCheckPromo() {
+  const promo = healthCheck.homepagePromo;
+  const tracking = {
+    "data-cta-entry": "health_check",
+    "data-cta-label": promo.cta,
+    "data-cta-placement": "homepage_section",
+  } as Record<string, string>;
+
+  return (
+    <section aria-labelledby="health-check-promo-title" className="px-6 py-20 md:px-10 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-12">
+        <Reveal className="md:col-span-7">
+          <p className="eyebrow flex items-center gap-4 text-accent">
+            <span className="h-px w-10 bg-accent" aria-hidden="true" />
+            {promo.eyebrow}
+          </p>
+          <h2 id="health-check-promo-title" className="editorial-heading mt-6 max-w-[15ch]">{promo.heading}</h2>
+        </Reveal>
+        <Reveal delay={120} className="self-end md:col-span-4 md:col-start-9">
+          <p className="text-lg leading-relaxed text-muted-foreground">{promo.body}</p>
+          <p className="mt-6 text-sm text-muted-foreground">{promo.meta}</p>
+          <Link to={healthCheckPath} {...tracking} className="group mt-8 inline-flex items-center gap-2 text-sm text-foreground">
+            <span className="link-underline">{promo.cta}</span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Process ---------- */
 function Process() {
   return (
@@ -448,8 +483,18 @@ function Footer() {
               {serviceNavigation.map((item) => <li key={item.label}><ServiceNavigationLink item={item} className="link-underline" /></li>)}
             </ul>
             <div className="space-y-6">
+            <div>
+              <p className="eyebrow text-ink-foreground/70">Resources</p>
+              <ul className="mt-4 space-y-4 text-sm">
+                {resourcesNavigation.map((item) => (
+                  <li key={item.label}>
+                    <ResourceNavigationLink item={item} placement="footer" noteClassName="text-ink-foreground/70" />
+                  </li>
+                ))}
+              </ul>
+            </div>
             <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
-              {navLinks.map((l) => (
+              {footerAnchorLinks.map((l) => (
                 <li key={l.id}><a href={`/#${l.id}`} className="link-underline">{l.label}</a></li>
               ))}
             </ul>
@@ -466,7 +511,7 @@ function Footer() {
             </div>
           </nav>
         </div>
-        <div className="mt-16 flex flex-col gap-2 border-t border-ink-foreground/15 pt-6 text-xs text-ink-foreground/60 sm:flex-row sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 border-t border-ink-foreground/15 pt-6 text-xs text-ink-foreground/75 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} Alexis Beam. All rights reserved.</p>
           <p className="flex gap-6">
             <Link to="/privacy-policy" className="link-underline">Privacy Policy</Link>

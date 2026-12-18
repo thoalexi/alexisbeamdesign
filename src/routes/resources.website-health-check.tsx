@@ -12,6 +12,8 @@ import { startResourceAnalytics } from "@/lib/resource-analytics";
 import headshot from "@/assets/alexis-headshot.png.asset.json";
 
 const HOME_URL = "https://alexisbeamdesign.com/";
+/** Branded 1200x630 share image, built from the site's own type and palette. */
+const OG_IMAGE = "https://alexisbeamdesign.com/og/website-health-check.png";
 
 export const Route = createFileRoute("/resources/website-health-check")({
   head: () => ({
@@ -22,9 +24,11 @@ export const Route = createFileRoute("/resources/website-health-check")({
       { property: "og:description", content: page.metaDescription },
       { property: "og:type", content: "article" },
       { property: "og:url", content: page.url },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: page.metaTitle },
       { name: "twitter:description", content: page.metaDescription },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: page.url }],
     scripts: [

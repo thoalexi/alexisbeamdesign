@@ -141,12 +141,28 @@ const furtherReadingGroups: ReadingGroup[] = [
   },
 ];
 
+export const healthCheckPath = "/resources/website-health-check" as const;
+
 export const healthCheck = {
-  path: "/resources/website-health-check",
+  path: healthCheckPath,
   url: "https://alexisbeamdesign.com/resources/website-health-check",
   metaTitle: "Is Your Website Costing You Customers? | Free Website Health Check",
   metaDescription:
     "Evaluate your small business website with a free, interactive 15-question assessment informed by cognitive psychology and user experience. Identify potential friction points and discover what to improve.",
+  /** Compact editorial band on the homepage, between Services and Work. */
+  homepagePromo: {
+    eyebrow: "Free interactive resource",
+    heading: "How healthy is your website?",
+    body: "Find out where your website is working well, where it creates friction, and what might be standing between your visitors and their next step.",
+    meta: "15 questions · No email required · Personalized recommendations",
+    cta: "Take the free health check",
+  },
+  /** Contextual link shown on the Website Design & Development service page. */
+  servicePagePrompt: {
+    slug: "small-business-web-design",
+    lead: "Want a clearer picture of your current site before you decide?",
+    linkLabel: "Take the free health check",
+  },
   breadcrumb: ["Home", "Resources", "Website Health Check"],
   hero: {
     title: "Is Your Website Costing You Customers?",

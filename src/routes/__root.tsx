@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { getAnalyticsId } from "../lib/analytics.functions";
 import { initAnalytics } from "../lib/analytics";
 import { captureAttribution } from "../lib/attribution";
+import { shouldSendAnalyticsEvents } from "../lib/analytics-env";
 import { ThemeProvider } from "@/components/site/ThemeProvider";
 import { themeBootstrap } from "@/data/themes";
 
@@ -176,6 +177,9 @@ function RootComponent() {
 
   useEffect(() => {
     captureAttribution();
+    // Preview and local development never send production marketing or analytics
+    // events; see src/lib/analytics-env.ts for the explicit debug opt-in.
+    if (!shouldSendAnalyticsEvents(window.location.hostname)) return;
     initMetaPixel();
     initGoogleTagManager();
     getAnalyticsId()

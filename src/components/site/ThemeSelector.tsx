@@ -27,8 +27,11 @@ export function ThemeSelector({ className, variant = "inline" }: { className?: s
 
   return (
     <div className={cn("theme-selector flex", list ? "flex-col gap-3" : "items-center gap-2", className)}>
-      <span aria-hidden="true" className="eyebrow whitespace-nowrap text-[10px] leading-none text-muted-foreground">
+      <span aria-hidden="true" className="eyebrow whitespace-nowrap text-[10px] leading-none text-muted-foreground max-[360px]:hidden">
         Pick Your Personality
+      </span>
+      <span aria-hidden="true" className="eyebrow hidden whitespace-nowrap text-[10px] leading-none text-muted-foreground max-[360px]:inline">
+        Personality
       </span>
       <div
         role="radiogroup"

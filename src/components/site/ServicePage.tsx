@@ -5,6 +5,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { BookingLink } from "@/components/site/BookingLink";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { storefrontGuide } from "@/data/resources";
+import { healthCheck, healthCheckPath } from "@/data/resources";
 import { backToServices, servicePages, serviceProcessSteps, type ServicePage } from "@/data/services";
 
 /** Shared layout for the standalone service pages. Content lives in src/data/services.ts. */
@@ -112,6 +113,18 @@ export function ServicePageLayout({ service }: { service: ServicePage }) {
                   {storefrontGuide.servicePagePrompt.lead}{" "}
                   <Link to={storefrontGuide.path} className="link-underline text-foreground">
                     {storefrontGuide.servicePagePrompt.linkLabel}
+                  </Link>
+                </p>
+              )}
+              {service.slug === healthCheck.servicePagePrompt.slug && (
+                <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+                  {healthCheck.servicePagePrompt.lead}{" "}
+                  <Link
+                    to={healthCheckPath}
+                    {...({ "data-cta-entry": "health_check", "data-cta-label": healthCheck.servicePagePrompt.linkLabel, "data-cta-placement": "service_page_web_design" } as Record<string, string>)}
+                    className="link-underline text-foreground"
+                  >
+                    {healthCheck.servicePagePrompt.linkLabel}
                   </Link>
                 </p>
               )}
