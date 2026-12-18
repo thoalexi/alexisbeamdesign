@@ -27,7 +27,7 @@ export function ServicePageLayout({ service }: { service: ServicePage }) {
       <Header />
       <main id="main">
         {/* Hero */}
-        <section className="personality-hero px-6 pb-20 pt-44 md:px-10 md:pb-28 md:pt-52">
+        <section className="personality-hero overflow-hidden px-6 pb-20 pt-44 md:px-10 md:pb-28 md:pt-52">
           <div className="mx-auto max-w-7xl">
             <BackToServices className="mb-10" />
             <Reveal>
@@ -151,7 +151,6 @@ export function ServicePageLayout({ service }: { service: ServicePage }) {
                   <h3 className="font-serif text-3xl leading-tight">{s.title}</h3>
                   <div className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
                     {s.text.map((t) => <p key={t}>{t}</p>)}
-                    {"note" in s && s.note && <p className="eyebrow text-accent">{s.note}</p>}
                   </div>
                 </Reveal>
               ))}

@@ -442,7 +442,6 @@ function Process() {
               <h3 className="font-serif text-3xl leading-tight md:col-span-4">{s.title}</h3>
               <div className="space-y-3 leading-relaxed text-muted-foreground md:col-span-6 md:col-start-7">
                 {s.text.map((t) => <p key={t}>{t}</p>)}
-                {"note" in s && s.note && <p className="eyebrow text-accent">{s.note}</p>}
                 {"portalLink" in s && s.portalLink && <a href={clientPortalUrl} className="link-underline inline-block text-sm text-foreground">Client Login →</a>}
               </div>
             </Reveal>

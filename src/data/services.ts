@@ -27,7 +27,7 @@ const ongoingArrangements: ServiceFaq = {
 
 const websiteOngoing: ServiceFaq = {
   q: "What about hosting, software costs, and support after launch?",
-  a: "My standard website packages include an ongoing maintenance plan that begins when your site launches. Hosting, any software costs, and the support involved are set out in your proposal before you commit.",
+  a: "My standard website packages include an ongoing maintenance plan that begins when your site launches. The initial term is three months, followed by month-to-month service; after the initial term, you can cancel with 30 days' written notice. Maintenance pricing, hosting, software costs, and included support are set out in your proposal before you commit.",
 };
 
 export type ServicePagePath = "/small-business-web-design" | "/website-redesign" | "/workflow-automation";
@@ -82,14 +82,14 @@ export const servicePages: ServicePage[] = [
       "Foundational SEO setup: page titles, descriptions, social sharing metadata, and clean structure",
     ],
     processNote:
-      "Every website project follows the same five steps: you say hello, we figure out what makes sense, you review a personalized proposal after we define the scope, we build with your feedback in the client portal after your agreement is signed and your deposit is paid, and then we launch.",
+      "You'll always know what's happening, what I need from you, and where to find your designs, materials, and documents in your private client portal.",
     scopeCaveat:
       "Complex integrations and custom software projects are evaluated individually based on technical requirements. If your project needs something beyond a thoughtfully built website, I'll tell you honestly what's involved before we begin.",
     faqIntro: "Common questions about building a new website.",
     faqs: [
       {
         q: "How much does a new website cost?",
-        a: "Every project is a little different. Pricing depends on what you're looking to build, the features you need, and the overall scope. Once we've talked through your goals, I'll provide a proposal outlining the pricing and what's included.",
+        a: "Every project is a little different. Pricing depends on the size and complexity of your website, any custom functionality or e-commerce, and how much content needs to be written, gathered, or prepared. Your proposal also explains the ongoing maintenance arrangement and cost before you commit. Once I understand your goals, I'll provide a personalized proposal outlining the full project cost and what's included.",
       },
       {
         q: "Do I need to be in Atlanta to work with you?",
@@ -127,7 +127,7 @@ export const servicePages: ServicePage[] = [
       "Mobile optimization for visitors browsing on phones",
     ],
     processNote:
-      "A redesign follows the same five steps: you say hello, we review what's working and what isn't, you receive a personalized proposal after we define the scope, we rebuild with your feedback after your agreement is signed and your deposit is paid, and then we launch.",
+      "We'll build on what's working, solve what isn't, and keep feedback, designs, and project materials organized in your private client portal.",
     scopeCaveat:
       "Complex integrations and custom software projects are evaluated individually based on technical requirements. If your redesign involves systems beyond the website itself, we'll scope that honestly before starting.",
     faqIntro: "Common questions about redesigning an existing website.",
@@ -176,7 +176,7 @@ export const servicePages: ServicePage[] = [
       "Automated reporting and dashboards that are ready when you are",
     ],
     processNote:
-      "Automation work follows the same five steps: you say hello, we work through your current process, you receive a personalized proposal after we define the scope, we build with your feedback after your agreement is signed and your deposit is paid, and then we launch.",
+      "We'll map your current process, build the right solution together, and keep progress, feedback, and documents organized in your private client portal.",
     scopeCaveat:
       "Complex integrations and custom software projects are evaluated individually based on technical requirements. Some systems connect easily; others need more involved work. I'll always be upfront about which situation you're in before we start.",
     faqIntro: "Common questions about automation and custom digital tools.",
