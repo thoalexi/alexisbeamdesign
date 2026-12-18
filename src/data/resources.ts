@@ -71,7 +71,7 @@ export const storefrontGuide = {
   closing:
     "Starting a store or rethinking the one you have? Tell me what you sell, how you ship or hand off orders, and what you’d rather stop doing by hand. I’ll help you figure out what’s worth building now.",
   cta: { label: "Tell Me About Your Project", href: "/#contact" },
-  /** Contextual link shown on the Website Design & Development service page. */
+  /** Contextual link shown on the Website Design service page. */
   servicePagePrompt: {
     slug: "small-business-web-design",
     lead: "Not sure which storefront you need?",
@@ -157,7 +157,7 @@ export const healthCheck = {
     meta: "15 questions · No email required · Personalized recommendations",
     cta: "Take the free health check",
   },
-  /** Contextual link shown on the Website Design & Development service page. */
+  /** Contextual link shown on the Website Design service page. */
   servicePagePrompt: {
     slug: "small-business-web-design",
     lead: "Want a clearer picture of your current site before you decide?",

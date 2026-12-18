@@ -60,13 +60,13 @@ export const servicePages: ServicePage[] = [
     slug: "small-business-web-design",
     path: "/small-business-web-design",
     inquiryService: "New Website",
-    title: "Website Design & Development",
+    title: "Website Design",
     metaTitle: "Small Business Web Design & Development | Alexis Beam",
     metaDescription:
       "Custom website design and development for small businesses. Thoughtful, mobile-friendly sites built to make a great first impression and turn visitors into customers. Based in Atlanta, working remotely across the U.S.",
-    h1: "Website design & development for small businesses",
+    h1: "Website design for small businesses",
     intro:
-      "Your website is often the first place people meet your business. I design and build custom websites that look considered, load cleanly, and make it easy for visitors to understand what you do and take the next step.",
+      "Your website is often where people first meet your business. I design and build custom websites that make it easy to understand what you offer and take the next step.",
     problemsTitle: "When this is a good fit",
     problems: [
       "You're starting a business and need a professional online presence for the first time.",
@@ -77,8 +77,7 @@ export const servicePages: ServicePage[] = [
     includedTitle: "What's included",
     included: [
       "Custom website design tailored to your brand and audience",
-      "Responsive layouts that work beautifully on phones, tablets, and desktops",
-      "Mobile-friendly experiences designed for real visitors",
+      "Responsive, mobile-friendly layouts for phones, tablets, and desktops",
       "Contact and lead-generation forms so inquiries can reach you directly",
       "Foundational SEO setup: page titles, descriptions, social sharing metadata, and clean structure",
     ],
@@ -110,9 +109,9 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Website Redesign for Small Businesses | Alexis Beam",
     metaDescription:
       "Website redesign services for small businesses whose current site isn't working for them. Clearer navigation, better mobile experience, and customer journeys that make sense. Based in Atlanta, working remotely across the U.S.",
-    h1: "Website redesigns that make your site work harder",
+    h1: "Website redesign that helps your site work harder",
     intro:
-      "Already have a website that isn't quite working for you? A redesign can turn it into something you're excited to share — clearer, faster to navigate, and built around how your customers actually look for information.",
+      "A redesign turns an outdated or hard-to-use website into something you're excited to share — clearer, easier to navigate, and built around what your customers need.",
     problemsTitle: "Signs it might be time",
     problems: [
       "Your site looks dated next to competitors, and you hesitate to share the link.",
@@ -123,10 +122,9 @@ export const servicePages: ServicePage[] = [
     includedTitle: "What's included",
     included: [
       "Website refreshes that modernize the look while respecting what already works",
-      "Improved navigation so visitors find what they need in fewer clicks",
-      "User experience enhancements informed by how people actually read and decide",
-      "Mobile optimization for the growing share of visitors on phones",
-      "Clearer customer journeys from first visit to getting in touch",
+      "Clearer navigation and customer journeys that help visitors find what they need",
+      "User experience improvements informed by how people actually read and decide",
+      "Mobile optimization for visitors browsing on phones",
     ],
     processNote:
       "A redesign follows the same five steps: you say hello, we review what's working and what isn't, you receive a personalized proposal after we define the scope, we rebuild with your feedback after your agreement is signed and your deposit is paid, and then we launch.",
@@ -155,33 +153,33 @@ export const servicePages: ServicePage[] = [
     slug: "workflow-automation",
     path: "/workflow-automation",
     inquiryService: "Automation / Workflow Improvement",
-    title: "Digital Solutions & Workflow Automation",
+    title: "Automation & Digital Tools",
     metaTitle: "Workflow Automation for Small Businesses | Alexis Beam",
     metaDescription:
-      "Practical workflow automation for small businesses: automated customer follow-ups, connected forms and spreadsheets, reporting, and admin workflows. Based in Atlanta, working remotely across the U.S.",
-    h1: "Workflow automation that gives you your time back",
+      "Workflow automation and custom digital tools for small businesses: client portals, interactive tools, connected systems, customer follow-ups, reporting, and admin workflows. Based in Atlanta, working remotely across the U.S.",
+    h1: "Automation & digital tools that give you your time back",
     intro:
-      "Every business has repetitive tasks that take up more time than they should — follow-ups, data entry, reports, moving information between tools. I build practical automations that handle the everyday work quietly in the background, so your business runs more smoothly.",
-    problemsTitle: "Where automation helps most",
+      "Repetitive follow-ups, data entry, reports, and disconnected tools can take time away from your business. I build custom client portals, interactive tools, connected systems, and automated workflows that make everyday work simpler.",
+    problemsTitle: "Where digital tools can help",
     problems: [
-      "Customer inquiries sit unanswered because follow-up depends on remembering to do it.",
+      "Customer follow-ups depend on remembering to do them.",
       "The same information gets typed into forms, spreadsheets, and emails more than once.",
-      "Reports take hours to assemble by hand, so they happen less often than they should.",
-      "Administrative workflows live in someone's head, and everything stalls when they're away.",
+      "Customers lack a clear place to find information or complete routine tasks.",
+      "Reports and administrative workflows take too much manual effort.",
     ],
     includedTitle: "What's included",
     included: [
-      "Automated customer follow-ups that help inquiries get a timely response",
-      "Connected forms and spreadsheets that keep information in sync",
+      "Custom client portals built around your customers and your business",
+      "Interactive tools built around how your business actually works",
+      "Connected forms, spreadsheets, and systems that keep information in sync",
+      "Automated customer follow-ups and administrative workflows",
       "Automated reporting and dashboards that are ready when you are",
-      "Administrative workflow automation for the repeatable parts of your operations",
-      "Interactive web tools built around how your business actually works",
     ],
     processNote:
       "Automation work follows the same five steps: you say hello, we work through your current process, you receive a personalized proposal after we define the scope, we build with your feedback after your agreement is signed and your deposit is paid, and then we launch.",
     scopeCaveat:
       "Complex integrations and custom software projects are evaluated individually based on technical requirements. Some systems connect easily; others need more involved work. I'll always be upfront about which situation you're in before we start.",
-    faqIntro: "Common questions about automating everyday work.",
+    faqIntro: "Common questions about automation and custom digital tools.",
     faqs: [
       {
         q: "How do I know if a task is worth automating?",

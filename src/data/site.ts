@@ -13,7 +13,7 @@ export const homepageCopy = {
       { title: "Woman-owned", description: "Independent design studio" },
     ],
   },
-  servicesIntro: "A website should help people understand your business and take the next step. Choose a new website, a redesign, or practical automation to simplify repetitive work.",
+  servicesIntro: "A website should help people understand your business and take the next step. Choose a new website, a redesign, or custom digital tools and automation to simplify everyday work.",
   workIntro: "Every project starts with a problem worth solving. These examples show the digital experiences I've created, from interactive tools to clearer information and practical workflows.",
   aboutPerspective: "You know your business. I bring a fresh perspective, grounded in how people think and how technology can help.",
   aboutApproach: "When we work together, I start by listening: what’s working, what’s frustrating, and what you want to accomplish. Thoughtful design and practical problem-solving guide my approach.",
@@ -44,42 +44,40 @@ export const socials = {
 
 export const services = [
   {
-    title: "Website Design & Development",
-    choice: "Build a new site",
+    title: "Website Design",
+    question: "Need a website for your business?",
     blurb:
-      "Modern, thoughtfully designed websites that help your business make a great first impression and turn visitors into customers.",
+      "Custom websites that help visitors understand your business, feel confident in what you offer, and take the next step.",
     includes: [
-      "Custom website design",
-      "Responsive layouts",
-      "Mobile-friendly experiences",
+      "Custom design tailored to your business",
+      "Responsive, mobile-friendly layouts",
       "Contact and lead-generation forms",
       "Foundational SEO setup",
     ],
   },
   {
     title: "Website Redesign",
-    choice: "Improve an existing site",
+    question: "Is your current website holding you back?",
     blurb:
-      "Already have a website that isn't quite working for you? Let's make it something you're excited to share.",
+      "A clearer, more current website that helps visitors find what they need and get in touch.",
     includes: [
-      "Website refreshes",
-      "Improved navigation",
-      "User experience enhancements",
+      "Thoughtful visual refreshes",
+      "Clearer navigation and customer journeys",
+      "User experience improvements",
       "Mobile optimization",
-      "Clearer customer journeys",
     ],
   },
   {
-    title: "Digital Solutions & Workflow Automation",
-    choice: "Automate repetitive work",
+    title: "Automation & Digital Tools",
+    question: "Spending too much time on repetitive work?",
     blurb:
-      "Practical automation for the everyday work that eats up your time, from customer follow-ups and connected forms and spreadsheets to reporting and admin workflows, so your business runs more smoothly.",
+      "Custom client portals, interactive tools, connected systems, and automated workflows that reduce repetitive work and keep your business moving.",
     includes: [
-      "Automated customer follow-ups",
-      "Connected forms and spreadsheets",
+      "Custom client portals",
+      "Interactive tools built around your business",
+      "Connected forms, spreadsheets, and systems",
+      "Automated follow-ups and admin workflows",
       "Automated reporting and dashboards",
-      "Administrative workflow automation",
-      "Interactive web tools",
     ],
   },
 ];
@@ -111,9 +109,9 @@ export type ServiceDestination =
 
 export const serviceNavigation: ServiceDestination[] = [
   { label: "All Services", to: "/", hash: "services" },
-  { label: "Website Design & Development", to: "/small-business-web-design" },
+  { label: "Website Design", to: "/small-business-web-design" },
   { label: "Website Redesign", to: "/website-redesign" },
-  { label: "Workflow Automation", to: "/workflow-automation" },
+  { label: "Automation & Digital Tools", to: "/workflow-automation" },
   { label: "Website Diagnosis · $125", url: websiteDiagnosis.url },
 ];
 

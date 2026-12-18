@@ -42,7 +42,7 @@ describe("Homepage health check section", () => {
 });
 
 describe("Service page contextual link", () => {
-  it("appears on the Website Design & Development page with the approved wording", () => {
+  it("appears on the Website Design page with the approved wording", () => {
     expect(healthCheck.servicePagePrompt.slug).toBe("small-business-web-design");
     expect(healthCheck.servicePagePrompt.linkLabel).toBe("Take the free health check");
   });

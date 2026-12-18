@@ -341,8 +341,8 @@ function Services() {
           {services.map((s) => (
             <Reveal key={s.title} as="article" className="group grid gap-6 border-foreground/20 [&:not(:last-of-type)]:border-b py-12 md:grid-cols-12 md:gap-10 md:py-16">
               <div className="md:col-span-7">
-                <p className="eyebrow mb-4 text-accent">{s.choice}</p>
                 <h3 className="text-4xl transition-transform duration-500 group-hover:translate-x-2 md:text-5xl">{s.title}</h3>
+                <p className="mt-4 font-sans text-base font-medium leading-relaxed text-foreground">{s.question}</p>
                 <p className="mt-5 max-w-lg leading-relaxed text-muted-foreground">{s.blurb}</p>
                 {(() => {
                   const page = servicePages.find((p) => p.title === s.title);
