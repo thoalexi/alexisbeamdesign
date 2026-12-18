@@ -363,7 +363,7 @@ html[data-theme="after-dark"] .personality-hero {
   background-image: radial-gradient(ellipse at 80% 30%,color-mix(in oklab,var(--decoration) 16%,transparent),transparent 65%), repeating-linear-gradient(115deg,transparent 0 3px,color-mix(in oklab,var(--foreground) 2%,transparent) 3px 4px);
 }
 html[data-theme="after-dark"] .personality-hero::before {
-  content: ""; position: absolute; inset: 100px 24px 24px; pointer-events: none;
+  content: ""; position: absolute; inset: 132px 24px 24px; pointer-events: none;
   border: 1px solid color-mix(in oklab,var(--foreground) 15%,transparent);
 }
 html[data-theme="after-dark"] .personality-hero::after {
@@ -399,7 +399,7 @@ html[data-theme="after-dark"] .personality-intro { font-style: italic; }
   html[data-theme="playful"] .editorial-subheading { font-size: 1.125rem; }
   html[data-theme="playful"] .personality-hero::before { width: 64px; top: 84px; right: 12px; }
   html[data-theme="retro"] .personality-hero::before { right: -15%; opacity: .12; }
-  html[data-theme="after-dark"] .personality-hero::before { inset: 86px 12px 12px; }
+  html[data-theme="after-dark"] .personality-hero::before { inset: 120px 12px 12px; }
   html[data-theme="after-dark"] .personality-hero::after { display: none; }
 }
 @media (max-width: 359px) {

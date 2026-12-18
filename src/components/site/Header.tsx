@@ -135,7 +135,7 @@ export function Header() {
         data-collapsed={stylesHidden}
         className={cn(
           "overflow-hidden transition-[height,visibility,border-color] duration-300 motion-reduce:transition-none",
-          stylesHidden ? "invisible h-0 border-t-0" : "h-11 border-t",
+          stylesHidden ? "invisible h-0 border-t-0" : "h-12 border-t",
           scrolled || open ? "" : "border-transparent",
         )}
       >
@@ -146,7 +146,7 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="h-[calc(100dvh-6.25rem-var(--audit-banner-height))] overflow-y-auto bg-background px-6 pb-10 pt-8 xl:hidden"
+        className="h-[calc(100dvh-6.5rem-var(--audit-banner-height))] overflow-y-auto bg-background px-6 pb-10 pt-8 xl:hidden"
       >
         <ul className="space-y-2">
           {navLinks.map((l, i) => (
