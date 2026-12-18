@@ -405,7 +405,7 @@ function HealthCheckPromo() {
   } as Record<string, string>;
 
   return (
-    <section aria-labelledby="health-check-promo-title" className="px-6 pb-20 md:px-10 md:pb-28">
+    <section aria-labelledby="health-check-promo-title" className="px-6 py-20 md:px-10 md:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-7">
           <p className="eyebrow flex items-center gap-4 text-accent">

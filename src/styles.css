@@ -186,6 +186,11 @@ html { scroll-padding-top: 11rem; }
   html { scroll-padding-top: 10rem; }
 }
 
+/* Adjacent shaded sections read as one band in every personality: no divider between them. */
+html[data-theme] main > .bg-secondary + .bg-secondary { border-top: 0; }
+html[data-theme] main > .bg-secondary:has(+ .bg-secondary) { border-bottom: 0; }
+html[data-theme] main > .bg-secondary + .bg-secondary::before { content: none; }
+
 .theme-swatch { display: inline-block; width: 14px; height: 14px; flex-shrink: 0; border: 1px solid currentColor; border-radius: 50%; }
 .theme-swatch-classic { background: var(--swatch-classic); }
 .theme-swatch-retro { background: var(--swatch-retro); }
