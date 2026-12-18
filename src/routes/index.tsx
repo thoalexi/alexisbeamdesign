@@ -311,9 +311,10 @@ function About() {
           </Reveal>
           <Reveal delay={120} className="space-y-5 text-lg leading-relaxed text-muted-foreground md:col-span-6 md:col-start-6">
             <p className="font-serif text-2xl leading-snug text-foreground md:text-3xl">{homepageCopy.aboutPerspective}</p>
-            <p>I’m Alexis, and I enjoy turning complicated problems into clear, useful solutions. My Ph.D. in psychology, with a focus in cognitive science, taught me to look closely at how people think, learn, and make decisions. More than 12 years in data, technology, and business strategy taught me to connect that understanding to practical business needs.</p>
+            <p>I’m Alexis. My Ph.D. in psychology, with a focus in cognitive science, taught me how people process information, make decisions, and interact with the world around them. More than 12 years in data, technology, and business strategy taught me how to turn that understanding into practical solutions.</p>
             <p>{homepageCopy.aboutApproach}</p>
             <p>Based in Atlanta and working with small businesses across the U.S., I keep the process collaborative and focused on what will be useful to you.</p>
+            <p>{homepageCopy.aboutClosing}</p>
             <ul className="!mt-10 grid gap-8 border-t pt-8 xl:grid-cols-3">
               {[
                 ["Human-Centered Thinking", "Clear information and intuitive experiences that help people find their way."],
