@@ -729,6 +729,25 @@ html[data-theme="classic"] .seasonal-homepage footer { border-top: 1px solid var
   html[data-theme="classic"] .seasonal-homepage .hero-heading { font-size: 8rem; }
 }
 
+/* Keep the complete desktop introduction above the fold without clipping content. */
+@media (min-width: 1024px) {
+  .personality-hero { min-height: calc(100svh - 2.5rem); padding-bottom: 2rem; }
+  html[data-theme="classic"] .seasonal-homepage .personality-hero { padding-top: 20rem; padding-bottom: 2rem; }
+  html[data-theme="classic"] .seasonal-homepage .personality-hero .christmas-lights-desktop {
+    height: 11rem;
+  }
+}
+@media (min-width: 1024px) and (max-height: 900px) {
+  .personality-hero { padding-top: 8rem; padding-bottom: 1.5rem; }
+  html[data-theme="classic"] .seasonal-homepage .personality-hero { padding-top: 12rem; padding-bottom: 1.5rem; }
+  .personality-hero .hero-heading,
+  html[data-theme="classic"] .seasonal-homepage .hero-heading { margin-top: 1.25rem; font-size: 4.75rem; }
+  html[data-theme="playful"] .personality-hero .hero-heading { font-size: 3.5rem; }
+  .personality-hero .hero-heading + div { margin-top: 1.5rem; }
+  .personality-hero .hero-heading + div > div { :where(& > :not(:last-child)) { margin-block-end: .75rem; } }
+  html[data-theme="classic"] .seasonal-homepage .personality-hero .christmas-lights-desktop { height: 5rem; }
+}
+
 /* Assessment results. Area bars pair tone with pattern, so they read without color. */
 .assessment-bar-yes { background: var(--foreground); }
 .assessment-bar-no { background: repeating-linear-gradient(135deg, var(--foreground) 0 2px, transparent 2px 6px); }
