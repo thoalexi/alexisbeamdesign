@@ -14,7 +14,7 @@ export const homepageCopy = {
     ],
   },
   servicesIntro: "A website should help people understand your business and take the next step. Choose a new website, a redesign, or custom digital tools and automation to simplify everyday work.",
-  workIntro: "These independent products explore practical ways to simplify selling, decision-making, finding services, and understanding complex information. Each one shows how I shape an idea into a useful digital experience.",
+  workIntro: "Every project starts with a problem worth solving. These examples showcase how I turn ideas into thoughtful, practical digital experiences through design, development and creative problem-solving.",
   aboutPerspective: "You know your business. I bring a fresh perspective, grounded in how people think and how technology can help.",
   aboutApproach: "For your business, that means a website designed around how your customers actually think, and digital tools built around how you actually work. When we work together, I start by listening: what’s working, what’s frustrating, and what you want to accomplish.",
   aboutClosing: "My goal is simple: make technology easier to use and businesses easier to run.",
