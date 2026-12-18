@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
+import { ResourceHeader } from "@/components/site/ResourceHeader";
 import { storefrontGuide as article, type ArticleLink } from "@/data/resources";
 
 export const Route = createFileRoute("/resources/choosing-a-small-business-storefront")({
@@ -66,20 +67,15 @@ function StorefrontGuide() {
       <Header />
       <main id="main">
         <article>
-          <header className="personality-hero px-6 pb-16 pt-44 md:px-10 md:pb-20 md:pt-52">
-            <div className="mx-auto max-w-3xl">
-              <p className="eyebrow flex items-center gap-4 text-accent">
-                <span className="h-px w-10 bg-accent" aria-hidden="true" />
-                {article.eyebrow}
-              </p>
-              <h1 className="editorial-page-title mt-6">{article.title}</h1>
-              <p className="mt-6 font-serif text-2xl italic leading-snug text-muted-foreground md:text-3xl">{article.subtitle}</p>
-              <p className="eyebrow mt-8 text-muted-foreground">{article.byline}</p>
-            </div>
-          </header>
+          <ResourceHeader
+            currentPage={article.title}
+            title={article.title}
+            subtitle={article.subtitle}
+            metadata={[article.byline]}
+          />
 
           <div className="px-6 pb-24 md:px-10 md:pb-32">
-            <div className="mx-auto max-w-3xl space-y-12">
+            <div className="mx-auto max-w-[40rem] space-y-12">
               <div className="space-y-5 text-lg leading-relaxed text-foreground">
                 {article.intro.map((p) => <p key={p}>{p}</p>)}
               </div>

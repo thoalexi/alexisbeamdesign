@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExperienceDemo } from "@/components/site/ExperienceDemo";
 import { Header } from "@/components/site/Header";
+import { ResourceHeader } from "@/components/site/ResourceHeader";
 import { Assessment } from "@/components/assessment/Assessment";
 import { AssessmentProvider } from "@/components/assessment/AssessmentProvider";
 import { AssessmentResults } from "@/components/assessment/AssessmentResults";
@@ -75,46 +76,28 @@ function Section({ id, children, labelledBy }: { id: string; children: ReactNode
 }
 
 function HealthCheckPage() {
-  const [home, resources, current] = page.breadcrumb;
   useEffect(() => startResourceAnalytics(websiteHealthCheck), []);
   return (
     <>
       <Header />
       <main id="main">
         <article>
-          <header className="personality-hero relative overflow-hidden px-6 pb-16 pt-44 md:px-10 md:pb-20 md:pt-52">
-            <div className={column}>
-              <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-                <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <li><Link to="/" className={textLink}>{home}</Link></li>
-                  <li aria-hidden="true">/</li>
-                  <li>{resources}</li>
-                  <li aria-hidden="true">/</li>
-                  <li aria-current="page" className="text-foreground">{current}</li>
-                </ol>
-              </nav>
-              <p className="eyebrow mt-10 flex items-center gap-4 text-muted-foreground">
-                <span className="h-px w-10 shrink-0 bg-accent" aria-hidden="true" />
-                {page.hero.eyebrow}
-              </p>
-              <h1 className="editorial-page-title mt-6">{page.hero.title}</h1>
-              <p className="mt-6 font-serif text-2xl italic leading-snug text-muted-foreground md:text-3xl">{page.hero.subtitle}</p>
-              <ul className="mt-8 flex flex-col gap-1 border-y border-foreground/15 py-4 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-6">
-                {page.hero.meta.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-              <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
-                <a
-                  href={page.hero.primary.href}
-                  className="site-cta group inline-flex min-h-12 items-center justify-center gap-3 bg-foreground px-7 py-4 text-sm text-background transition-colors duration-300 hover:bg-accent"
-                >
-                  {page.hero.primary.label} <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
-                </a>
-                <a href={page.hero.secondary.href} className={`${textLink} inline-flex min-h-11 items-center text-sm`}>
-                  {page.hero.secondary.label}
-                </a>
-              </div>
-            </div>
-          </header>
+          <ResourceHeader
+            currentPage={page.breadcrumb[2] ?? page.hero.title}
+            title={page.hero.title}
+            subtitle={page.hero.subtitle}
+            metadata={page.hero.meta}
+          >
+            <a
+              href={page.hero.primary.href}
+              className="site-cta group inline-flex min-h-12 items-center justify-center gap-3 bg-foreground px-7 py-4 text-sm text-background transition-colors duration-300 hover:bg-accent"
+            >
+              {page.hero.primary.label} <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+            </a>
+            <a href={page.hero.secondary.href} className={`${textLink} inline-flex min-h-11 items-center text-sm`}>
+              {page.hero.secondary.label}
+            </a>
+          </ResourceHeader>
 
           <Section id="introduction">
             <div className={prose}>

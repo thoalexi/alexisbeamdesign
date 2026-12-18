@@ -19,7 +19,6 @@ export const storefrontGuide = {
   metaTitle: "Shopify vs. Stripe Checkout vs. a Custom Storefront",
   metaDescription:
     "Compare Shopify, Stripe Checkout, and a custom storefront for your small business. Choose based on how you handle inventory, shipping, and orders.",
-  eyebrow: "Resources",
   title: "Shopify, Stripe Checkout, or a Custom Storefront?",
   subtitle: "A practical guide for small businesses ready to sell online",
   byline: "BY ALEXIS BEAM | NOVEMBER 30, 2026",
@@ -150,11 +149,10 @@ export const healthCheck = {
     "Evaluate your small business website with a free, interactive 15-question assessment informed by cognitive psychology and user experience. Identify potential friction points and discover what to improve.",
   breadcrumb: ["Home", "Resources", "Website Health Check"],
   hero: {
-    eyebrow: "THE SMALL BUSINESS RESOURCE LIBRARY / 01",
     title: "Is Your Website Costing You Customers?",
     subtitle:
       "A 15-question website health check informed by cognitive psychology, user experience, and how people actually interact with technology.",
-    meta: ["15–20 minute assessment", "Free interactive resource", "No technical knowledge required", "Written by Alexis Beam, PhD"],
+    meta: ["15 questions", "15–20 minute assessment", "Free interactive resource", "No technical knowledge required", "Written by Alexis Beam, PhD"],
     primary: { label: "Start the Assessment", href: "#assessment" },
     secondary: { label: "How it works", href: "#how-it-works" },
   },
