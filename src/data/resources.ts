@@ -82,7 +82,7 @@ export const storefrontGuide = {
 
 /**
  * Website Health Check (round 1 of 4: page structure and static copy).
- * Copy is supplied by Alexis: keep it word for word. The email signup (#email-signup) waits on an email provider;
+ * Copy is supplied by Alexis: keep it word for word. Email signup is deferred: the page has no signup, placeholder or gate;
  * section ids are stable so those rounds and in-page links can target them.
  */
 export type ReadingReference = { title: string; href: string; authors: string; journal?: string; detail?: string };

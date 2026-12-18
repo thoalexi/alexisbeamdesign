@@ -37,7 +37,8 @@ export function AssessmentQuestion({ config, question, number, value, onChange }
               checked={value === option.value}
               onChange={() => onChange(question.id, option.value)}
               autoComplete="off"
-              className="sr-only"
+              // The margins keep the focused answer clear of the fixed header and sticky progress bar when tabbing.
+              className="sr-only scroll-mb-16 scroll-mt-64"
             />
             <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center rounded-full border border-current">
               {value === option.value ? <Check className="size-3" strokeWidth={3} /> : null}

@@ -179,8 +179,6 @@ function HealthCheckPage() {
               <AssessmentResults headingId="results-heading" assessmentId="assessment" />
             </Section>
           </AssessmentProvider>
-          {/* Empty until an email provider is chosen; the optional signup goes here, shown only after results. */}
-          <div id="email-signup" />
 
           <Section id="limitations" labelledBy="limitations-heading">
             <h2 id="limitations-heading" className={heading}>{page.limitations.heading}</h2>
@@ -281,7 +279,7 @@ function HealthCheckPage() {
         </article>
       </main>
       <footer className="bg-ink px-6 py-10 text-ink-foreground md:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-xs text-ink-foreground/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-xs text-ink-foreground/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Alexis Beam. All rights reserved.</p>
           <p className="flex gap-6">
             <Link to="/" className="link-underline">Home</Link>
