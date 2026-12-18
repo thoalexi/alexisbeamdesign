@@ -8,7 +8,7 @@ export const homepageCopy = {
   credibility: {
     statement: "Designed around how people think. Built around how businesses work.",
     items: [
-      { title: "Ph.D.", description: "Psychology & cognitive science" },
+      { title: "Ph.D.", description: "Psychology & Cognitive Science", detail: "University of Notre Dame" },
       { title: "12+ years", description: "Data, technology & business strategy" },
       { title: "Woman-owned", description: "Independent design studio" },
     ],
@@ -17,7 +17,7 @@ export const homepageCopy = {
   workIntro: "These independent products explore practical ways to simplify selling, decision-making, finding services, and understanding complex information. Each one shows how I shape an idea into a useful digital experience.",
   aboutPerspective: "You know your business. I bring a fresh perspective, grounded in how people think and how technology can help.",
   aboutApproach: "For your business, that means a website designed around how your customers actually think, and digital tools built around how you actually work. When we work together, I start by listening: what’s working, what’s frustrating, and what you want to accomplish.",
-  aboutClosing: "Because looking good is important. Working well is essential.",
+  aboutClosing: "My goal is simple: make technology easier to use and businesses easier to run.",
   differentiator: "A website should help people understand your business and take the next step. Connected tools and practical automation can make the work behind it simpler, too.",
   contactIntro: "Whether you have a detailed idea or just know something needs to change, we can figure it out together.",
   contactHeading: "Tell me about your project.",

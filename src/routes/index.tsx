@@ -150,7 +150,12 @@ function CredibilityStrip() {
           {homepageCopy.credibility.items.map((item) => (
             <li key={item.title} className="flex items-baseline justify-between gap-5 py-3 first:pt-0 last:pb-0 sm:block sm:px-4 sm:py-0 sm:first:pl-0 sm:last:pr-0 lg:px-6">
               <span className="shrink-0 font-serif text-xl leading-tight text-foreground md:text-2xl">{item.title}</span>
-              <span className="min-w-0 max-w-44 text-right font-sans text-xs leading-relaxed text-muted-foreground sm:mt-2 sm:block sm:max-w-none sm:text-left sm:text-sm">{item.description}</span>
+              <span className="min-w-0 max-w-44 text-right font-sans text-xs leading-relaxed text-muted-foreground sm:mt-2 sm:block sm:max-w-none sm:text-left sm:text-sm">
+                {item.description}
+                {"detail" in item && (
+                  <span className="mt-1 block text-[0.7rem] leading-relaxed sm:text-xs">{item.detail}</span>
+                )}
+              </span>
             </li>
           ))}
         </ul>
