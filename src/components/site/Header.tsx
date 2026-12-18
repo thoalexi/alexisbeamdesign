@@ -107,6 +107,7 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <a href={clientPortalUrl} className="link-underline inline-flex min-h-11 items-center text-xs text-muted-foreground hover:text-foreground">Client Login</a>
           <Button asChild variant="outline" className="site-cta group h-auto rounded-none border-foreground bg-transparent px-5 py-2.5 font-normal shadow-none transition-colors duration-300 hover:bg-foreground hover:text-background">
           <Link
             to="/" hash="contact"
@@ -138,9 +139,8 @@ export function Header() {
           scrolled || open ? "" : "border-transparent",
         )}
       >
-        <div className="mx-auto flex h-11 max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
+        <div className="mx-auto flex h-11 max-w-7xl items-center px-6 md:px-10">
           <ThemeSelector collapsed={stylesHidden} />
-          <a href={clientPortalUrl} className="link-underline hidden min-h-11 items-center text-xs text-muted-foreground hover:text-foreground xl:inline-flex">Client Login</a>
         </div>
       </div>
       <div
@@ -153,9 +153,8 @@ export function Header() {
             <li key={l.id} className="rise" style={{ animationDelay: `${i * 60}ms` }}>
               {l.id === "services" ? (
                 <>
-                  <Button variant="ghost" aria-label="Services" aria-expanded={servicesOpen} aria-controls="mobile-services" onClick={() => setServicesOpen((value) => !value)} className="flex h-auto w-full justify-start gap-4 rounded-none border-b px-0 py-4 font-serif text-4xl font-normal hover:bg-transparent hover:text-foreground">
-                    <span className="eyebrow text-muted-foreground">01</span>
-                    Services <ChevronDown aria-hidden="true" className={cn("ml-auto transition-transform", servicesOpen && "rotate-180")} />
+                  <Button variant="ghost" aria-label="Services" aria-expanded={servicesOpen} aria-controls="mobile-services" onClick={() => setServicesOpen((value) => !value)} className="flex h-auto w-full items-center justify-between rounded-none border-b px-0 py-4 font-serif text-4xl font-normal hover:bg-transparent hover:text-foreground">
+                    Services <ChevronDown aria-hidden="true" className={cn("transition-transform", servicesOpen && "rotate-180")} />
                   </Button>
                   <ul id="mobile-services" hidden={!servicesOpen} className="space-y-1 border-b py-3 pl-8">
                     {serviceNavigation.map((item) => <li key={item.label}><ServiceNavigationLink item={item} onClick={closeMobile} className="block py-3 text-sm text-foreground/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" /></li>)}
@@ -163,9 +162,8 @@ export function Header() {
                 </>
               ) : l.id === "resources" ? (
                 <>
-                  <Button variant="ghost" aria-label="Resources" aria-expanded={resourcesOpen} aria-controls="mobile-resources" onClick={() => setResourcesOpen((value) => !value)} className="flex h-auto w-full justify-start gap-4 rounded-none border-b px-0 py-4 font-serif text-4xl font-normal hover:bg-transparent hover:text-foreground">
-                    <span className="eyebrow text-muted-foreground">0{i + 1}</span>
-                    Resources <ChevronDown aria-hidden="true" className={cn("ml-auto transition-transform", resourcesOpen && "rotate-180")} />
+                  <Button variant="ghost" aria-label="Resources" aria-expanded={resourcesOpen} aria-controls="mobile-resources" onClick={() => setResourcesOpen((value) => !value)} className="flex h-auto w-full items-center justify-between rounded-none border-b px-0 py-4 font-serif text-4xl font-normal hover:bg-transparent hover:text-foreground">
+                    Resources <ChevronDown aria-hidden="true" className={cn("transition-transform", resourcesOpen && "rotate-180")} />
                   </Button>
                   <div id="mobile-resources" hidden={!resourcesOpen} className="space-y-5 border-b py-4 pl-8">
                     {resourceNavigationGroups.map((group) => (
@@ -178,8 +176,7 @@ export function Header() {
                     ))}
                   </div>
                 </>
-              ) : <Link to="/" hash={l.id} onClick={closeMobile} className="flex items-baseline gap-4 border-b py-4 font-serif text-4xl">
-                <span className="eyebrow text-muted-foreground">0{i + 1}</span>
+              ) : <Link to="/" hash={l.id} onClick={closeMobile} className="flex items-center border-b py-4 font-serif text-4xl">
                 {l.label}
               </Link>}
             </li>

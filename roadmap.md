@@ -18,3 +18,8 @@
 
 - [x] Rebalance branding and navigation into four desktop columns with a two-column mobile layout
 - [x] Use compact icon contact links, remove footer-only resource clutter, and verify all personalities and link behavior without publishing
+
+# Refined shared header
+
+- [x] Move Client Login into the desktop header while retaining mobile and footer access
+- [x] Remove collapsible-menu numbers and verify responsive alignment, keyboard access, and sticky behavior
