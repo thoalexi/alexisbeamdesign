@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { template as newInquiryAlert } from './new-inquiry-alert'
+import { template as inquiryConfirmation } from './inquiry-confirmation'
 
 export interface TemplateEntry {
   component: ComponentType<any>
@@ -20,5 +21,6 @@ export interface TemplateEntry {
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'new-inquiry-alert': newInquiryAlert,
+  'inquiry-confirmation': inquiryConfirmation,
   // 'welcome': welcomeTemplate,
 }

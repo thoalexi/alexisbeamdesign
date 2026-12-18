@@ -8,3 +8,8 @@
 
 - [x] Keep the current style name visible when hovering the styles control
 - [x] Hide the styles row once visitors scroll; show it again at the top and in the open mobile menu
+
+# Inquiry confirmation emails
+
+- [x] Send visitors a copy of their inquiry with receipt and 24-hour follow-up wording
+- [x] Verify inquiry saving, independent email failure handling, template presentation, and one real test submission without publishing

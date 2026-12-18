@@ -16,7 +16,9 @@ export const submitInquiry = createServerFn({ method: "POST" })
     if (!url || !key) return { ok: false as const, error: "The form isn't connected right now. Please try again later." };
 
     const supabase = createClient(url, key, { auth: { persistSession: false } });
+    const inquiryId = crypto.randomUUID();
     const { error } = await supabase.from("inquiries").insert({
+      id: inquiryId,
       name: data.name,
       email: data.email,
       business_name: null,
@@ -30,15 +32,18 @@ export const submitInquiry = createServerFn({ method: "POST" })
       console.error("inquiry insert failed", error);
       return { ok: false as const, error: "Your message couldn't be sent just now. Please try again in a moment." };
     }
+    const inquiryDetails = {
+      name: data.name,
+      email: data.email,
+      service: data.service || "",
+      websiteUrl: data.websiteUrl || "",
+      message: data.message,
+    };
     try {
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
       await sendTemplateEmail("new-inquiry-alert", "alexis@alexisbeamdesign.com", {
         templateData: {
-          name: data.name,
-          email: data.email,
-          service: data.service || "",
-          websiteUrl: data.websiteUrl || "",
-          message: data.message,
+          ...inquiryDetails,
           utmSource: data.attribution?.utm_source || "",
           utmMedium: data.attribution?.utm_medium || "",
           utmCampaign: data.attribution?.utm_campaign || "",
@@ -46,11 +51,22 @@ export const submitInquiry = createServerFn({ method: "POST" })
           landingPath: data.attribution?.landingPath || "",
         },
         replyTo: data.email,
-        idempotencyKey: `new-inquiry-alert-${crypto.randomUUID()}`,
+        idempotencyKey: `new-inquiry-alert-${inquiryId}`,
       });
     } catch (e) {
       // The inquiry is already saved; don't fail the visitor's submission over the alert.
       console.error("inquiry alert email failed", e);
+    }
+    try {
+      const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+      await sendTemplateEmail("inquiry-confirmation", data.email, {
+        templateData: inquiryDetails,
+        replyTo: "alexis@alexisbeamdesign.com",
+        idempotencyKey: `inquiry-confirmation-${inquiryId}`,
+      });
+    } catch (e) {
+      // Keep the saved inquiry successful if the visitor's receipt cannot be sent.
+      console.error("inquiry confirmation email failed", e);
     }
     return { ok: true as const };
   });
