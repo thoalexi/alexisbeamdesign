@@ -166,7 +166,7 @@ export const inquiryCopy = {
   emailLabel: "Email Address",
   serviceLabel: "What can I help you with?",
   messageLabel: "Tell me a little about your idea",
-  messagePlaceholder: "What's going on with your business, and what would you love to improve? No technical jargon needed.",
+  messagePlaceholder: "What's going on with your business, and what you would love to improve? No technical jargon needed.",
   websiteLabel: "Have a website already?",
   submitLabel: "Send My Inquiry",
   successHeading: "Your message is on its way!",
