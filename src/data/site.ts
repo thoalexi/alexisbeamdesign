@@ -1,7 +1,9 @@
 import { attributionUtmParams } from "@/lib/attribution";
 
 export const homepageCopy = {
-  opening: "Websites and practical workflow automation for small businesses.",
+  eyebrow: "Web design & digital solutions for small businesses.",
+  opening: "Better websites. Simpler workflows. More time for your business.",
+  supportingCopy: "I build custom websites and digital tools that help small businesses attract customers and simplify everyday tasks.",
   intro: "Based in Atlanta, working with small businesses across the U.S.",
   servicesIntro: "A website should help people understand your business and take the next step. Choose a new website, a redesign, or practical automation to simplify repetitive work.",
   workIntro: "Every project starts with a problem worth solving. These examples show the digital experiences I've created, from interactive tools to clearer information and practical workflows.",

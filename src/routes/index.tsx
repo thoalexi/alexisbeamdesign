@@ -111,7 +111,7 @@ function Hero() {
         <circle cx="1130" cy="250" r="140" stroke="var(--aegean)" strokeOpacity="0.35" strokeWidth="1" />
       </svg>
       <div className="relative mx-auto w-full max-w-7xl">
-        <p className="eyebrow rise text-muted-foreground">Independent web design &amp; digital solutions</p>
+        <p className="eyebrow rise text-muted-foreground">{homepageCopy.eyebrow}</p>
         <h1 className="hero-heading mt-8">
           <span className="sr-only">Alexis Beam — Web Design &amp; Workflow Automation for Small Businesses.</span>{" "}
           <span className="rise block" aria-hidden="true" style={{ animationDelay: "120ms" }}>Thoughtfully designed.</span>{" "}
@@ -122,14 +122,15 @@ function Hero() {
         <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-12">
           <div className="rise space-y-4 text-lg leading-relaxed text-muted-foreground md:col-span-7 md:col-start-6" style={{ animationDelay: "420ms" }}>
             <p className="hero-support max-w-xl text-foreground">{homepageCopy.opening}</p>
+            <p className="max-w-xl font-sans text-base leading-relaxed">{homepageCopy.supportingCopy}</p>
             <p className="max-w-xl font-sans text-sm leading-relaxed md:text-base">{homepageCopy.intro}</p>
             <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
               <a href="#contact" className="site-cta group inline-flex min-h-12 items-center justify-center gap-3 bg-foreground px-7 py-4 text-sm text-background transition-colors duration-300 hover:bg-accent">
                 {inquiryCopy.primaryCta} <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </a>
-              <BookingLink placement="opening" className="link-underline self-start py-3 text-sm text-foreground sm:self-auto">
-                {inquiryCopy.bookingCta} →
-              </BookingLink>
+              <a href="#work" className="link-underline self-start py-3 text-sm text-foreground sm:self-auto">
+                Explore My Work <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </div>
