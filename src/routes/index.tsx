@@ -488,7 +488,7 @@ function Contact() {
             {homepageCopy.contactHeading}
           </h2>
           <p className="mt-8 text-lg leading-relaxed text-muted-foreground">{homepageCopy.contactIntro}</p>
-          <PublicContactLinks className="mt-6" />
+          <PublicContactLinks icons className="mt-6" />
           <div className="mt-10 border-t pt-8">
             <p className="font-serif text-2xl">{homepageCopy.chatHeading}</p>
             <p className="mt-2 leading-relaxed text-muted-foreground">{homepageCopy.chatIntro}</p>
