@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { clientPortalUrl, inquiryCopy, navLinks, resourcesNavigation, serviceNavigation } from "@/data/site";
+import { clientPortalUrl, inquiryCopy, navLinks, resourceNavigationGroups, serviceNavigation } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { ThemeSelector } from "@/components/site/ThemeSelector";
 import { ServiceNavigationLink } from "@/components/site/ServiceNavigationLink";
 import { ResourceNavigationLink } from "@/components/site/ResourceNavigationLink";
 import { AuditBanner } from "@/components/site/AuditBanner";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from "@/components/ui/dropdown-menu";
 
 export function Wordmark({ className }: { className?: string }) {
   return (
@@ -85,11 +85,18 @@ export function Header() {
                         Resources <ChevronDown aria-hidden="true" className="size-3.5" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" sideOffset={16} className="w-80 rounded-none border-foreground/15 bg-background p-2 text-foreground">
-                      {resourcesNavigation.map((item) => (
-                        <DropdownMenuItem key={item.label} asChild className="cursor-pointer rounded-none px-3 py-3">
-                          <ResourceNavigationLink item={item} placement="header_navigation" />
-                        </DropdownMenuItem>
+                    <DropdownMenuContent align="start" sideOffset={16} className="w-96 rounded-none border-foreground/15 bg-background p-2 text-foreground">
+                      {resourceNavigationGroups.map((group, index) => (
+                        <DropdownMenuGroup key={group.label} className={cn(index > 0 && "mt-1 border-t border-foreground/10 pt-1")}>
+                          <DropdownMenuLabel className="eyebrow px-3 pb-2 pt-3 text-[10px] font-normal text-muted-foreground">
+                            {group.label}
+                          </DropdownMenuLabel>
+                          {group.items.map((item) => (
+                            <DropdownMenuItem key={item.label} asChild className="cursor-pointer rounded-none px-3 py-3 focus:bg-foreground focus:text-background">
+                              <ResourceNavigationLink item={item} placement="header_navigation" className="group" noteClassName="group-data-[highlighted]:text-background" />
+                            </DropdownMenuItem>
+                          ))}
+                        </DropdownMenuGroup>
                       ))}
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -99,7 +106,6 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <a href={clientPortalUrl} className="link-underline pb-0.5 text-sm text-muted-foreground hover:text-foreground">Client Login</a>
           <Button asChild variant="outline" className="site-cta group h-auto rounded-none border-foreground bg-transparent px-5 py-2.5 font-normal shadow-none transition-colors duration-300 hover:bg-foreground hover:text-background">
           <Link
             to="/" hash="contact"
@@ -123,8 +129,9 @@ export function Header() {
         </Button>
       </nav>
       <div className={cn("border-t transition-colors duration-500", scrolled || open ? "" : "border-transparent")}>
-        <div className="mx-auto flex h-9 max-w-7xl items-center px-6 md:px-10">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
           <ThemeSelector />
+          <a href={clientPortalUrl} className="link-underline hidden min-h-9 items-center text-xs text-muted-foreground hover:text-foreground xl:inline-flex">Client Login</a>
         </div>
       </div>
       <div
@@ -151,9 +158,16 @@ export function Header() {
                     <span className="eyebrow text-muted-foreground">0{i + 1}</span>
                     Resources <ChevronDown aria-hidden="true" className={cn("ml-auto transition-transform", resourcesOpen && "rotate-180")} />
                   </Button>
-                  <ul id="mobile-resources" hidden={!resourcesOpen} className="space-y-1 border-b py-3 pl-8">
-                    {resourcesNavigation.map((item) => <li key={item.label}><ResourceNavigationLink item={item} placement="mobile_navigation" onClick={closeMobile} className="block py-3 text-sm text-foreground/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" /></li>)}
-                  </ul>
+                  <div id="mobile-resources" hidden={!resourcesOpen} className="space-y-5 border-b py-4 pl-8">
+                    {resourceNavigationGroups.map((group) => (
+                      <div key={group.label}>
+                        <p className="eyebrow text-[10px] text-muted-foreground">{group.label}</p>
+                        <ul className="mt-2 space-y-1">
+                          {group.items.map((item) => <li key={item.label}><ResourceNavigationLink item={item} placement="mobile_navigation" onClick={closeMobile} className="block py-3 text-sm text-foreground/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" /></li>)}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
                 </>
               ) : <Link to="/" hash={l.id} onClick={closeMobile} className="flex items-baseline gap-4 border-b py-4 font-serif text-4xl">
                 <span className="eyebrow text-muted-foreground">0{i + 1}</span>
@@ -170,7 +184,7 @@ export function Header() {
           {inquiryCopy.navigationCta} →
         </Link>
         </Button>
-        <a href={clientPortalUrl} className="mt-6 block text-center text-sm text-muted-foreground">Client Login</a>
+        <a href={clientPortalUrl} onClick={closeMobile} className="mt-4 flex min-h-11 items-center justify-center text-sm text-muted-foreground hover:text-foreground">Client Login</a>
       </div>
     </header>
   );

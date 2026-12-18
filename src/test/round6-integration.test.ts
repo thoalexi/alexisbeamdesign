@@ -1,24 +1,32 @@
 import { describe, expect, it } from "vitest";
 
-import { footerAnchorLinks, navLinks, resourcesNavigation, websiteDiagnosis } from "@/data/site";
-import { healthCheck, healthCheckPath } from "@/data/resources";
+import { footerAnchorLinks, navLinks, resourceNavigationGroups, resourcesNavigation, websiteDiagnosis } from "@/data/site";
+import { healthCheck, healthCheckPath, storefrontGuide } from "@/data/resources";
 import { isPreviewOrDevHost, shouldSendAnalyticsEvents } from "@/lib/analytics-env";
 
 describe("Resources navigation", () => {
-  it("adds Resources to the main navigation between Services and Work", () => {
-    expect(navLinks.map((l) => l.id)).toEqual(["services", "resources", "work", "about", "faq"]);
+  it("uses the simplified primary order and leaves FAQ in the footer", () => {
+    expect(navLinks.map((l) => l.id)).toEqual(["services", "work", "about", "resources"]);
+    expect(footerAnchorLinks.map((l) => l.id)).toContain("faq");
   });
 
-  it("offers the free self-assessment and the $125 professional review as distinct items", () => {
+  it("groups free tools, articles, and professional services", () => {
+    expect(resourceNavigationGroups.map((group) => group.label)).toEqual([
+      "FREE TOOLS",
+      "GUIDES & ARTICLES",
+      "PROFESSIONAL SERVICES",
+    ]);
     expect(resourcesNavigation).toEqual([
-      { label: "Website Health Check", note: "Free self-assessment · 15 questions", to: "/resources/website-health-check" },
-      { label: "Website Diagnosis", note: "$125 professional review", url: websiteDiagnosis.url },
+      { label: "Website Health Check", note: "Free interactive self-assessment", entry: "health_check", to: "/resources/website-health-check" },
+      { label: "Choosing a Small Business Storefront", note: "Shopify, Stripe or custom development", entry: "storefront_guide", to: "/resources/choosing-a-small-business-storefront" },
+      { label: "Website Diagnosis", note: "Professional website review", entry: "website_diagnosis", url: websiteDiagnosis.url },
     ]);
   });
 
-  it("keeps the free assessment on this site and the paid review on its own offer page", () => {
+  it("links both articles locally and keeps the paid review on its own offer page", () => {
     expect(resourcesNavigation[0]?.to).toBe(healthCheckPath);
-    expect(resourcesNavigation[1]?.url).toBe("https://websiteaudit.alexisbeamdesign.com");
+    expect(resourcesNavigation[1]?.to).toBe(storefrontGuide.path);
+    expect(resourcesNavigation[2]?.url).toBe("https://websiteaudit.alexisbeamdesign.com");
   });
 });
 

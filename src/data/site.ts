@@ -27,14 +27,16 @@ export const homepageCopy = {
 
 export const navLinks = [
   { id: "services", label: "Services" },
-  { id: "resources", label: "Resources" },
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
-  { id: "faq", label: "FAQ" },
+  { id: "resources", label: "Resources" },
 ] as const;
 
-/** Footer quick links: in-page anchors only, so the Resources pages stay out of this list. */
-export const footerAnchorLinks = navLinks.filter((l) => l.id !== "resources");
+/** Footer quick links retain FAQ and in-page anchors only; Resources stays in its own group. */
+export const footerAnchorLinks = [
+  ...navLinks.filter((l) => l.id !== "resources"),
+  { id: "faq", label: "FAQ" },
+] as const;
 
 /** Leave null until real details exist — links are hidden when null. */
 export const socials = {
@@ -115,15 +117,40 @@ export const serviceNavigation: ServiceDestination[] = [
   { label: "Website Diagnosis · $125", url: websiteDiagnosis.url },
 ];
 
-export type ResourceDestination =
-  | { label: string; note: string; to: "/resources/website-health-check"; url?: never }
-  | { label: string; note: string; url: string; to?: never };
+export type ResourceEntry = "health_check" | "storefront_guide" | "website_diagnosis";
+export type ResourceDestination = {
+  label: string;
+  note: string;
+  entry: ResourceEntry;
+} & (
+  | { to: "/resources/website-health-check" | "/resources/choosing-a-small-business-storefront"; url?: never }
+  | { url: string; to?: never }
+);
 
-/** Free self-assessment and paid professional review, kept visibly distinct. */
-export const resourcesNavigation: ResourceDestination[] = [
-  { label: "Website Health Check", note: "Free self-assessment · 15 questions", to: "/resources/website-health-check" },
-  { label: "Website Diagnosis", note: "$125 professional review", url: websiteDiagnosis.url },
+/** Grouped resource destinations keep free tools, editorial guides, and paid services distinct. */
+export const resourceNavigationGroups: { label: string; items: ResourceDestination[] }[] = [
+  {
+    label: "FREE TOOLS",
+    items: [
+      { label: "Website Health Check", note: "Free interactive self-assessment", entry: "health_check", to: "/resources/website-health-check" },
+    ],
+  },
+  {
+    label: "GUIDES & ARTICLES",
+    items: [
+      { label: "Choosing a Small Business Storefront", note: "Shopify, Stripe or custom development", entry: "storefront_guide", to: "/resources/choosing-a-small-business-storefront" },
+    ],
+  },
+  {
+    label: "PROFESSIONAL SERVICES",
+    items: [
+      { label: "Website Diagnosis", note: "Professional website review", entry: "website_diagnosis", url: websiteDiagnosis.url },
+    ],
+  },
 ];
+
+/** Flat list for the footer; desktop and mobile navigation use the groups above. */
+export const resourcesNavigation = resourceNavigationGroups.flatMap((group) => group.items);
 
 export const steps = [
   { title: "Say Hello", text: ["Tell me a little about your business and what you're hoping to accomplish. No polished plan required."] },

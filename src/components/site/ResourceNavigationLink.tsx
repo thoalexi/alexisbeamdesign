@@ -27,7 +27,7 @@ export const ResourceNavigationLink = forwardRef<HTMLAnchorElement, Props>(funct
   ref,
 ) {
   const tracking = {
-    "data-cta-entry": item.url ? "website_diagnosis" : "health_check",
+    "data-cta-entry": item.entry,
     "data-cta-label": item.label,
     "data-cta-placement": placement,
   } as Record<string, string>;

@@ -30,6 +30,7 @@ const KNOWN_CTA_LABELS = new Set([
   "Schedule a Free 15-Minute Chat",
   "Take the free health check",
   "Website Health Check",
+  "Choosing a Small Business Storefront",
 ]);
 
 function knownCtaLabel(label: string): string {
