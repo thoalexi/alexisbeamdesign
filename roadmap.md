@@ -5,3 +5,6 @@
 - [x] Centralize all main-site Website Diagnosis prices, dates, and promotional copy without changing the offer
 - [x] Inspect the separate paid Diagnosis project read-only and report references needing coordination
 - [x] Verify all personalities, responsive layouts, tests, and accessibility; do not publish
+
+- [x] Keep the current style name visible when hovering the styles control
+- [x] Hide the styles row once visitors scroll; show it again at the top and in the open mobile menu

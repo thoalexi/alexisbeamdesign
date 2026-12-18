@@ -179,11 +179,12 @@
 .site-header { --audit-banner-height: 3.5rem; }
 .audit-banner { height: var(--audit-banner-height); }
 .site-header + main { padding-top: 3.5rem; }
-html { scroll-padding-top: 11rem; }
+/* Anchors clear the banner and navigation; the styles row is hidden once the page scrolls. */
+html { scroll-padding-top: 8.25rem; }
 @media (min-width: 640px) {
   .site-header { --audit-banner-height: 2.5rem; }
   .site-header + main { padding-top: 2.5rem; }
-  html { scroll-padding-top: 10rem; }
+  html { scroll-padding-top: 7.25rem; }
 }
 
 /* Adjacent shaded sections read as one band in every personality: no divider between them. */

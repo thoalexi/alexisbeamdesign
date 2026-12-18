@@ -24,6 +24,7 @@ export function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const stylesHidden = scrolled && !open;
   const closeMobile = () => { setOpen(false); setServicesOpen(false); setResourcesOpen(false); };
 
   useEffect(() => {
@@ -128,9 +129,17 @@ export function Header() {
           <span className={cn("absolute h-px w-6 bg-foreground transition-transform duration-300", open ? "-rotate-45" : "translate-y-1.5")} />
         </Button>
       </nav>
-      <div className={cn("border-t transition-colors duration-500", scrolled || open ? "" : "border-transparent")}>
+      {/* The styles row is an introduction: it steps aside once the visitor scrolls, and returns at the top or in the open menu. */}
+      <div
+        data-collapsed={stylesHidden}
+        className={cn(
+          "overflow-hidden transition-[height,visibility,border-color] duration-300 motion-reduce:transition-none",
+          stylesHidden ? "invisible h-0 border-t-0" : "h-11 border-t",
+          scrolled || open ? "" : "border-transparent",
+        )}
+      >
         <div className="mx-auto flex h-11 max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
-          <ThemeSelector />
+          <ThemeSelector collapsed={stylesHidden} />
           <a href={clientPortalUrl} className="link-underline hidden min-h-11 items-center text-xs text-muted-foreground hover:text-foreground xl:inline-flex">Client Login</a>
         </div>
       </div>

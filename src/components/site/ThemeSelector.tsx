@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -7,8 +7,11 @@ import { useTheme } from "@/components/site/ThemeProvider";
 import { cn } from "@/lib/utils";
 
 /** A compact disclosure keeps all four personalities available without a permanent row of choices. */
-export function ThemeSelector({ className }: { className?: string }) {
+export function ThemeSelector({ className, collapsed = false }: { className?: string; collapsed?: boolean }) {
   const { theme, setTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  // The header hides this control on scroll; its panel must not stay behind without it.
+  useEffect(() => { if (collapsed) setOpen(false); }, [collapsed]);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = themeDefinitions.find((item) => item.id === theme) ?? themeDefinitions[0];
 
@@ -28,13 +31,13 @@ export function ThemeSelector({ className }: { className?: string }) {
 
   return (
     <div className={cn("theme-selector flex items-center", className)}>
-      <Popover>
+      <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
             variant="ghost"
             type="button"
             aria-label={`Explore Different Styles, current style: ${current.label}`}
-            className="theme-trigger group h-11 min-h-11 gap-2.5 rounded-none px-2.5 py-0 font-normal hover:bg-transparent"
+            className="theme-trigger group h-11 min-h-11 gap-2.5 rounded-none px-2.5 py-0 font-normal text-foreground hover:bg-transparent hover:text-foreground"
           >
             <span className="eyebrow whitespace-nowrap text-[10px] leading-none text-muted-foreground">Explore Different Styles</span>
             <span aria-hidden="true" className="whitespace-nowrap font-serif text-sm italic leading-none">{current.label}</span>
