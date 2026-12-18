@@ -1,7 +1,7 @@
 import { attributionUtmParams } from "@/lib/attribution";
 
 export const homepageCopy = {
-  eyebrow: "Web design & digital solutions for small businesses.",
+  eyebrow: "WEB DESIGN & DIGITAL SOLUTIONS FOR SMALL BUSINESSES",
   opening: "Better websites. Simpler workflows. More time for your business.",
   supportingCopy: "I build custom websites and digital tools that help small businesses attract customers and simplify everyday tasks.",
   intro: "Based in Atlanta, working with small businesses across the U.S.",
