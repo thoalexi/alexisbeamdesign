@@ -69,6 +69,7 @@ function Home() {
       <Header />
       <main id="main">
         <Hero />
+        <CredibilityStrip />
         <Services />
         <HealthCheckPromo />
         <Work />
@@ -134,6 +135,27 @@ function Hero() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Credibility ---------- */
+function CredibilityStrip() {
+  return (
+    <section aria-label="Professional credentials" className="border-y border-border px-6 py-8 md:px-10 md:py-10">
+      <div className="mx-auto grid max-w-7xl gap-7 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <p className="max-w-md font-serif text-lg italic leading-snug text-foreground md:text-2xl lg:col-span-4">
+          {homepageCopy.credibility.statement}
+        </p>
+        <ul className="divide-y divide-border sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-8">
+          {homepageCopy.credibility.items.map((item) => (
+            <li key={item.title} className="flex items-baseline justify-between gap-5 py-3 first:pt-0 last:pb-0 sm:block sm:px-4 sm:py-0 sm:first:pl-0 sm:last:pr-0 lg:px-6">
+              <span className="shrink-0 font-serif text-xl leading-tight text-foreground md:text-2xl">{item.title}</span>
+              <span className="min-w-0 max-w-44 text-right font-sans text-xs leading-relaxed text-muted-foreground sm:mt-2 sm:block sm:max-w-none sm:text-left sm:text-sm">{item.description}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

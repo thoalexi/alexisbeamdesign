@@ -5,6 +5,14 @@ export const homepageCopy = {
   opening: "Better websites. Simpler workflows. More time for your business.",
   supportingCopy: "I build custom websites and digital tools that help small businesses attract customers and simplify everyday tasks.",
   intro: "Based in Atlanta, working with small businesses across the U.S.",
+  credibility: {
+    statement: "Designed around how people think. Built around how businesses work.",
+    items: [
+      { title: "Ph.D.", description: "Psychology & cognitive science" },
+      { title: "12+ years", description: "Data, technology & business strategy" },
+      { title: "Woman-owned", description: "Independent design studio" },
+    ],
+  },
   servicesIntro: "A website should help people understand your business and take the next step. Choose a new website, a redesign, or practical automation to simplify repetitive work.",
   workIntro: "Every project starts with a problem worth solving. These examples show the digital experiences I've created, from interactive tools to clearer information and practical workflows.",
   aboutPerspective: "You know your business. I bring a fresh perspective, grounded in how people think and how technology can help.",
