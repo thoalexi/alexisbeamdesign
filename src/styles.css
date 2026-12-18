@@ -197,6 +197,8 @@ html[data-theme] main > .bg-secondary + .bg-secondary::before { content: none; }
 .theme-swatch-retro { background: var(--swatch-retro); }
 .theme-swatch-playful { background: var(--swatch-playful); }
 .theme-swatch-after-dark { background: var(--swatch-dark); }
+.theme-trigger { margin-left: -0.625rem; }
+html:not([data-theme="classic"]) .theme-trigger { margin-left: calc(-0.625rem - var(--personality-border)); }
 .theme-trigger > span { display: flex; align-items: center; }
 .theme-selector label { letter-spacing: 0; }
 .theme-options { border-width: var(--personality-border); box-shadow: var(--personality-shadow); }
