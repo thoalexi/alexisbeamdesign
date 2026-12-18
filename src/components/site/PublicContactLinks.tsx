@@ -11,7 +11,10 @@ type PublicContactLinksProps = {
 /** Public contact destinations shared by the homepage contact area and footer. */
 export function PublicContactLinks({ className, inverse = false, icons = false }: PublicContactLinksProps) {
   if (icons) {
-    const iconLinkClass = "inline-flex h-11 w-11 items-center justify-center text-foreground transition-[color,transform] duration-300 hover:text-accent motion-safe:hover:-translate-y-0.5";
+    const iconLinkClass = cn(
+      "inline-flex h-11 w-11 items-center justify-center transition-[color,transform] duration-300 motion-safe:hover:-translate-y-0.5",
+      inverse ? "text-ink-foreground hover:text-ink-foreground/70" : "text-foreground hover:text-accent",
+    );
     const iconProps = { size: 22, strokeWidth: 1.5, "aria-hidden": true } as const;
     return (
       <ul aria-label="Contact and social profiles" className={cn("flex items-center gap-3", className)}>

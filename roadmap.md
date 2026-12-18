@@ -13,3 +13,8 @@
 
 - [x] Send visitors a copy of their inquiry with receipt and 24-hour follow-up wording
 - [x] Verify inquiry saving, independent email failure handling, template presentation, and one real test submission without publishing
+
+# Compact shared footer
+
+- [x] Rebalance branding and navigation into four desktop columns with a two-column mobile layout
+- [x] Use compact icon contact links, remove footer-only resource clutter, and verify all personalities and link behavior without publishing
