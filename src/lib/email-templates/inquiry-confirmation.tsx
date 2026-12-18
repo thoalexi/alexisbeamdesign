@@ -23,7 +23,7 @@ const Email = ({ name, email, service, websiteUrl, message }: Props) => (
     <Preview>Your inquiry has been received. Here’s a copy of what you submitted.</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={brand}>alexis beam<span style={{ color: '#C88E76' }}>.</span></Text>
+        <Text style={brand}>alexis beam design<span style={{ color: '#C88E76' }}>.</span></Text>
         <Heading style={h1}>I’ve received your inquiry.</Heading>
         <Text style={bodyText}>Hi {name || 'there'},</Text>
         <Text style={bodyText}>

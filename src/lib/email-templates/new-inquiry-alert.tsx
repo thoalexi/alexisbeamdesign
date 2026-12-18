@@ -33,7 +33,7 @@ const Email = ({ name, email, businessName, service, budget, websiteUrl, timelin
     <Preview>New inquiry from {name || 'a visitor'}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={brand}>alexis beam<span style={{ color: '#C88E76' }}>.</span></Text>
+        <Text style={brand}>alexis beam design<span style={{ color: '#C88E76' }}>.</span></Text>
         <Heading style={h1}>New inquiry</Heading>
         <Hr style={hr} />
         <Row label="Name" value={name} />
