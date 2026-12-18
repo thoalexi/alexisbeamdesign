@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { websiteHealthCheck as config } from "@/data/website-health-check";
 import { buildActionPlan, describeUnanswered, getScoreRange, getUnansweredQuestionIds, scoreAssessment, type Answer, type Answers } from "@/lib/assessment";
-import { clearAnswers, getStorageKey, loadAnswers, loadUpdatedAt, saveAnswers } from "@/lib/assessment-storage";
+import { clearAnswers, getStorageKey, isCompletionReported, loadAnswers, loadUpdatedAt, markCompletionReported, saveAnswers } from "@/lib/assessment-storage";
 
 const ids = config.questions.map((question) => question.id);
 const all = (value: Answer, overrides: Record<string, Answer> = {}): Answers => ({
@@ -176,6 +176,19 @@ describe("Saved assessment progress", () => {
     expect(storage.items.has(getStorageKey(config))).toBe(false);
     expect(loadAnswers(storage, config)).toEqual({});
     expect(loadUpdatedAt(storage, config)).toBeNull();
+  });
+
+  it("keeps the completion flag when an answer changes and clears it when starting over", () => {
+    const storage = memory();
+    expect(markCompletionReported(storage, config)).toBe(false);
+    saveAnswers(storage, all("yes"), config);
+    expect(isCompletionReported(storage, config)).toBe(false);
+    expect(markCompletionReported(storage, config)).toBe(true);
+    saveAnswers(storage, { ...all("yes"), q1: "no" }, config);
+    expect(isCompletionReported(storage, config)).toBe(true);
+    expect(loadAnswers(storage, config)).toEqual({ ...all("yes"), q1: "no" });
+    clearAnswers(storage, config);
+    expect(isCompletionReported(storage, config)).toBe(false);
   });
 
   it("ignores progress saved by another version", () => {

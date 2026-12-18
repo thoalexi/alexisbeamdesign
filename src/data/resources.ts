@@ -82,7 +82,7 @@ export const storefrontGuide = {
 
 /**
  * Website Health Check (round 1 of 4: page structure and static copy).
- * Copy is supplied by Alexis: keep it word for word. The remaining slots are filled in later rounds;
+ * Copy is supplied by Alexis: keep it word for word. The email signup (#email-signup) waits on an email provider;
  * section ids are stable so those rounds and in-page links can target them.
  */
 export type ReadingReference = { title: string; href: string; authors: string; journal?: string; detail?: string };
@@ -185,9 +185,34 @@ export const healthCheck = {
       "The assessment below translates these ideas into seven practical areas you can check on your own website. Most of it focuses on what a customer experiences on the screen. Operational friction is harder to see from the outside, but question 11 checks whether your main inquiry, booking or purchase process actually works from start to finish.",
     ],
   },
-  slots: {
-    abDemo: "[SLOT: Interactive A/B demonstration — built in Round 4]",
-    emailSignup: "[SLOT: Optional email signup — built in Round 4]",
+  /** Both previews share the company, fonts, colors and layout; only the content differs. */
+  demo: {
+    heading: "Both websites offer the same service. Which one makes your life easier?",
+    company: "Sample Roofing Co.",
+    caption: "Fictional example for illustration.",
+    prompt: "Imagine you have a leaking roof. Which website makes it easier to understand what to do next?",
+    experiences: [
+      {
+        id: "a",
+        label: "Experience A",
+        headline: "Excellence. Quality. Commitment.",
+        supporting: "Comprehensive solutions for your residential needs.",
+        buttons: ["Learn More", "Our Story", "Explore Services"],
+      },
+      {
+        id: "b",
+        label: "Experience B",
+        headline: "Leaking roof? We can help.",
+        supporting: "Roof repairs for Atlanta homeowners. Same-day appointments available.",
+        buttons: ["Request a Roof Repair"],
+        credibility: "Licensed · Insured · Locally owned",
+      },
+    ],
+    explanation: [
+      "The difference isn’t necessarily how attractive these websites are. It’s how much work you’re being asked to do.",
+      "Experience A requires you to interpret vague information and decide which of several paths might lead to what you need. Experience B immediately establishes relevance and provides a clear next step.",
+      "This is an example of cognitive friction. When people have to expend unnecessary mental effort to understand an interface, it can make completing their intended task more difficult.",
+    ],
   },
   before: {
     heading: "Before you begin",

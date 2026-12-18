@@ -34,9 +34,11 @@ function knownCtaLabel(label: string): string {
   return KNOWN_CTA_LABELS.has(label) ? label : "cta";
 }
 
-export function track(event: string, params: Params = {}) {
-  if (typeof window === "undefined" || !window.gtag) return;
+/** Sends one event; returns false when the analytics tag isn't loaded, so nothing was sent. */
+export function track(event: string, params: Params = {}): boolean {
+  if (typeof window === "undefined" || !window.gtag) return false;
   window.gtag("event", event, params);
+  return true;
 }
 
 export function trackOnce(key: string, event: string, params: Params = {}) {

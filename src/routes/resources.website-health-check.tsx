@@ -1,11 +1,13 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ExperienceDemo } from "@/components/site/ExperienceDemo";
 import { Header } from "@/components/site/Header";
 import { Assessment } from "@/components/assessment/Assessment";
 import { AssessmentProvider } from "@/components/assessment/AssessmentProvider";
 import { AssessmentResults } from "@/components/assessment/AssessmentResults";
 import { healthCheck as page } from "@/data/resources";
 import { websiteHealthCheck } from "@/data/website-health-check";
+import { startResourceAnalytics } from "@/lib/resource-analytics";
 import headshot from "@/assets/alexis-headshot.png.asset.json";
 
 const HOME_URL = "https://alexisbeamdesign.com/";
@@ -72,17 +74,9 @@ function Section({ id, children, labelledBy }: { id: string; children: ReactNode
   );
 }
 
-/** Visible placeholder for a part built in a later round. */
-function Slot({ id, label }: { id: string; label: string }) {
-  return (
-    <Section id={id}>
-      <p className="border border-dashed border-foreground/40 px-5 py-8 text-center text-sm text-muted-foreground">{label}</p>
-    </Section>
-  );
-}
-
 function HealthCheckPage() {
   const [home, resources, current] = page.breadcrumb;
+  useEffect(() => startResourceAnalytics(websiteHealthCheck), []);
   return (
     <>
       <Header />
@@ -151,7 +145,9 @@ function HealthCheckPage() {
             </div>
           </Section>
 
-          <Slot id="ab-demo" label={page.slots.abDemo} />
+          <Section id="ab-demo" labelledBy="ab-demo-heading">
+            <ExperienceDemo copy={page.demo} headingId="ab-demo-heading" />
+          </Section>
 
           <Section id="before-you-begin" labelledBy="before-you-begin-heading">
             <h2 id="before-you-begin-heading" className={heading}>{page.before.heading}</h2>
@@ -183,7 +179,8 @@ function HealthCheckPage() {
               <AssessmentResults headingId="results-heading" assessmentId="assessment" />
             </Section>
           </AssessmentProvider>
-          <Slot id="email-signup" label={page.slots.emailSignup} />
+          {/* Empty until an email provider is chosen; the optional signup goes here, shown only after results. */}
+          <div id="email-signup" />
 
           <Section id="limitations" labelledBy="limitations-heading">
             <h2 id="limitations-heading" className={heading}>{page.limitations.heading}</h2>

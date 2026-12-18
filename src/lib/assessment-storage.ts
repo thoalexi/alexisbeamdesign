@@ -1,11 +1,12 @@
 /**
- * Saved assessment progress. Only the answers and a last-updated time are stored.
+ * Saved assessment progress. Only the answers, a last-updated time and, once the completion has
+ * been counted, a `completionReported` flag are stored.
  * Every call is safe when storage is missing, blocked or holds a damaged value.
  */
 import { isAnswerValue, type Answers, type AssessmentConfig } from "@/lib/assessment";
 
 type ReadableStorage = Pick<Storage, "getItem" | "removeItem">;
-type WritableStorage = Pick<Storage, "setItem">;
+type WritableStorage = Pick<Storage, "getItem" | "setItem">;
 
 /** The version is part of the key, so progress saved by another version is never read. */
 export function getStorageKey(config: AssessmentConfig): string {
@@ -75,7 +76,8 @@ export function saveAnswers(storage: WritableStorage | null, answers: Answers, c
     if (isAnswerValue(value)) saved[question.id] = value;
   }
   try {
-    storage.setItem(getStorageKey(config), JSON.stringify({ answers: saved, updatedAt: now.toISOString() }));
+    const reported = isCompletionReported(storage, config) ? { completionReported: true } : {};
+    storage.setItem(getStorageKey(config), JSON.stringify({ answers: saved, updatedAt: now.toISOString(), ...reported }));
   } catch {
     // Storage is full or blocked; progress stays in memory for this visit.
   }
@@ -95,7 +97,34 @@ export function loadUpdatedAt(storage: ReadableStorage | null, config: Assessmen
   }
 }
 
-/** Removes the saved answers ("Start over"). */
+function readRecord(storage: Pick<Storage, "getItem"> | null, config: AssessmentConfig): Record<string, unknown> | null {
+  if (!storage) return null;
+  try {
+    const saved: unknown = JSON.parse(storage.getItem(getStorageKey(config)) ?? "null");
+    return typeof saved === "object" && saved !== null && !Array.isArray(saved) ? (saved as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether this saved assessment's completion was already counted. Changing an answer keeps it; "Start over" clears it. */
+export function isCompletionReported(storage: Pick<Storage, "getItem"> | null, config: AssessmentConfig): boolean {
+  return readRecord(storage, config)?.["completionReported"] === true;
+}
+
+/** Records beside the saved answers that the completion was counted; false when it could not be saved. */
+export function markCompletionReported(storage: WritableStorage | null, config: AssessmentConfig): boolean {
+  const record = readRecord(storage, config);
+  if (!storage || !record) return false;
+  try {
+    storage.setItem(getStorageKey(config), JSON.stringify({ ...record, completionReported: true }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Removes the saved answers and the completion flag ("Start over"). */
 export function clearAnswers(storage: ReadableStorage | null, config: AssessmentConfig): void {
   if (storage) discard(storage, getStorageKey(config));
 }
