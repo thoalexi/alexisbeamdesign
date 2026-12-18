@@ -198,7 +198,7 @@ function Work() {
           title={<>Good ideas, <em className="text-accent">brought to life.</em></>}
           copy={homepageCopy.workIntro}
         />
-        <div className="mt-24 space-y-32 md:space-y-44">
+        <div className="mt-16 space-y-16 md:mt-20 md:space-y-24">
           {projects.map((p, i) => (
             <ProjectRow key={p.slug} project={p} index={i} />
           ))}
@@ -211,28 +211,40 @@ function Work() {
 function ProjectRow({ project: p, index }: { project: Project; index: number }) {
   const flip = index % 2 === 1;
   return (
-    <article className="grid items-center gap-10 md:grid-cols-12 md:gap-12" aria-labelledby={`${p.slug}-title`}>
-      <Reveal className={cn("md:col-span-7", flip && "md:order-2 md:col-start-6")}>
+    <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12" aria-labelledby={`${p.slug}-title`}>
+      <Reveal className={cn("lg:col-span-7", flip && "lg:order-2 lg:col-start-6")}>
         <div className="project-stage relative isolate">
           <svg className="stage-sticker" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" /></svg>
           <ProjectImage project={p} />
         </div>
       </Reveal>
-      <Reveal delay={120} className={cn("md:col-span-4", flip ? "md:order-1 md:col-start-1" : "md:col-start-9")}>
+      <Reveal delay={120} className={cn("lg:col-span-4", flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-9")}>
         <div className="flex items-center gap-4">
           <span className="font-serif text-5xl text-terracotta">0{index + 1}</span>
           {p.inDevelopment && (
             <span className="eyebrow border border-foreground/30 px-2.5 py-1 text-[0.6rem] text-muted-foreground">In development</span>
           )}
         </div>
-        <p className="eyebrow mt-6 text-muted-foreground">{p.category}</p>
+        <p className="eyebrow mt-6 text-muted-foreground">Independent product · {p.category}</p>
         <h3 id={`${p.slug}-title`} className="mt-3 text-4xl md:text-5xl">{p.name}</h3>
-        <p className="mt-5 leading-relaxed text-muted-foreground">{p.description}</p>
-        <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 border-t pt-5 text-sm sm:grid-cols-2">
-          {p.highlights.map((h) => (
-            <li key={h} className="flex gap-2"><span className="text-terracotta" aria-hidden="true">—</span>{h}</li>
-          ))}
-        </ul>
+        <div className="mt-5 space-y-4">
+          <div>
+            <p className="eyebrow text-[0.65rem] text-foreground">Purpose</p>
+            <p className="mt-1.5 leading-relaxed text-muted-foreground">{p.purpose}</p>
+          </div>
+          <div>
+            <p className="eyebrow text-[0.65rem] text-foreground">Approach</p>
+            <p className="mt-1.5 leading-relaxed text-muted-foreground">{p.approach}</p>
+          </div>
+        </div>
+        <div className="mt-6 border-t pt-5">
+          <p className="eyebrow text-[0.65rem] text-foreground">Key capabilities</p>
+          <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            {p.highlights.map((h) => (
+              <li key={h} className="flex gap-2"><span className="text-terracotta" aria-hidden="true">—</span>{h}</li>
+            ))}
+          </ul>
+        </div>
         {p.url ? (
           <a href={p.url} target="_blank" rel="noopener noreferrer" className="group mt-8 inline-flex items-center gap-3 text-sm">
             <span className="link-underline">{p.cta}</span>

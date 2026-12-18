@@ -7,7 +7,8 @@ export type Project = {
   slug: string;
   name: string;
   category: string;
-  description: string;
+  purpose: string;
+  approach: string;
   highlights: string[];
   /** Live URL. Leave null until a real link exists — no button is rendered. */
   url: string | null;
@@ -23,12 +24,12 @@ export const projects: Project[] = [
     slug: "nonsense-supply-co",
     name: "Nonsense Supply Co.",
     category: "E-Commerce / Brand Experience",
-    description:
-      "A playful e-commerce experience for an Atlanta-based studio creating custom gifts, paper goods, and party things. Nonsense Supply Co. pairs a bold, personality-driven brand with a practical shopping experience built around occasions, customization, and a launch countdown.",
+    purpose: "Help shoppers discover custom gifts, paper goods, and party items by occasion, then personalize their choices.",
+    approach: "A bold, playful storefront pairs occasion-based browsing with product customization, a cart, and a launch countdown.",
     highlights: [
-      "Brand-driven e-commerce design",
-      "Product browsing by occasion",
-      "Customization and cart experience",
+      "Occasion-based product browsing",
+      "Product customization and cart",
+      "Brand-led shopping experience",
       "Launch countdown and email signup",
     ],
     url: "https://nonsensesupply.com/",
@@ -40,13 +41,13 @@ export const projects: Project[] = [
     slug: "picklightly",
     name: "picklightly",
     category: "Interactive Web Application / Consumer Experience",
-    description:
-      "A thoughtfully designed decision-making toolkit that helps everyday overthinkers make choices with more clarity and confidence. Picklightly combines interactive decision tools with a simple, approachable experience designed to make everyday decisions feel less overwhelming.",
+    purpose: "Help people who feel stuck between choices work through decisions with more clarity and less overwhelm.",
+    approach: "A guided decision toolkit combines interactive prompts with a simple, approachable interface and clear next steps.",
     highlights: [
-      "Interactive decision-making tools",
-      "Guided user experiences",
-      "Thoughtful UX design",
-      "Clear information architecture",
+      "Interactive decision tools",
+      "Guided decision-making",
+      "Clear, approachable content",
+      "Thoughtful user experience",
     ],
     url: "https://picklightly-decision-guide.lovable.app/",
     cta: "Explore picklightly",
@@ -57,13 +58,13 @@ export const projects: Project[] = [
     slug: "projectbids",
     name: "ProjectBids",
     category: "Marketplace / Web Application",
-    description:
-      "A digital marketplace designed to simplify the process of connecting customers with contractors. ProjectBids explores a more streamlined way to describe projects, receive bids, and connect with service providers.",
+    purpose: "Explore a simpler way for customers to describe a project, receive bids, and connect with local service providers.",
+    approach: "A two-sided marketplace brings customer requests and provider responses into one clear, connected workflow.",
     highlights: [
-      "Marketplace design",
-      "Customer and provider experiences",
-      "User workflows",
-      "Digital product development",
+      "Customer project submissions",
+      "Provider bidding experience",
+      "Customer and provider workflows",
+      "Marketplace design and development",
     ],
     url: "https://projectbids.app/",
     cta: "Explore ProjectBids",
@@ -74,13 +75,13 @@ export const projects: Project[] = [
     slug: "medicare-comparison",
     name: "Medicare Comparison Tool",
     category: "Information Platform / Consumer Experience",
-    description:
-      "A user-friendly digital resource designed to help people navigate Medicare options with greater clarity. Created around the belief that complicated information should be easier to understand, especially when it affects important life decisions.",
+    purpose: "Make Medicare options easier to understand for people facing an important and often confusing decision.",
+    approach: "A plain-language comparison experience organizes complex information into clear guidance and accessible next steps.",
     highlights: [
-      "Complex information simplified",
-      "Consumer-focused design",
-      "Accessible information architecture",
-      "Guided comparison experience",
+      "Plain-language plan information",
+      "Guided plan comparison",
+      "Accessible content structure",
+      "Consumer-focused experience",
     ],
     url: "https://plainplanguide.com/",
     cta: "Explore PlainPlanGuide",
