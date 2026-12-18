@@ -1,6 +1,6 @@
-# Roadmap — Refine Selected Work
+# Roadmap — Contact and shared footer
 
-- [x] Clarify each independent product's purpose, approach, and key capabilities
-- [x] Preserve all four screenshots, URLs, and alternating layouts
-- [x] Reduce spacing between entries and improve mobile reading flow
-- [x] Verify all four personalities and responsive widths; do not publish
+- [x] Update homepage contact messaging and add public contact/social links
+- [x] Create one accessible shared footer with services, resources, FAQ, Client Login, contact, socials, and Privacy Policy
+- [x] Use the shared footer on every public page without changing forms, submissions, booking, or legal copy
+- [x] Verify links, labels, required fields, all four personalities, and mobile layouts; do not publish

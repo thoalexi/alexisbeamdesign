@@ -109,9 +109,6 @@ function PrivacyPolicy() {
           </Section>
         </article>
       </main>
-      <footer className="border-t px-6 py-8 text-xs text-muted-foreground md:px-10">
-        <p className="mx-auto max-w-3xl">© {new Date().getFullYear()} Meant To Beam LLC, doing business as Alexis Beam Design.</p>
-      </footer>
     </>
   );
 }

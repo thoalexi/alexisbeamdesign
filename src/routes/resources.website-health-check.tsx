@@ -265,15 +265,6 @@ function HealthCheckPage() {
           </Section>
         </article>
       </main>
-      <footer className="bg-ink px-6 py-10 text-ink-foreground md:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-xs text-ink-foreground/75 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Alexis Beam. All rights reserved.</p>
-          <p className="flex gap-6">
-            <Link to="/" className="link-underline">Home</Link>
-            <Link to="/privacy-policy" className="link-underline">Privacy Policy</Link>
-          </p>
-        </div>
-      </footer>
     </>
   );
 }

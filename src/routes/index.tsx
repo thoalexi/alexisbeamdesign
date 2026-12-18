@@ -1,20 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { useTheme } from "@/components/site/ThemeProvider";
-import { Header, Wordmark } from "@/components/site/Header";
+import { Header } from "@/components/site/Header";
 import { Reveal } from "@/components/site/Reveal";
 import { ContactForm } from "@/components/site/ContactForm";
+import { PublicContactLinks } from "@/components/site/PublicContactLinks";
 import { BookingLink } from "@/components/site/BookingLink";
 import { Link } from "@tanstack/react-router";
 import { projects, type Project } from "@/data/projects";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
-import { ServiceNavigationLink } from "@/components/site/ServiceNavigationLink";
 import { ChristmasLights, ChristmasPaper } from "@/components/site/ChristmasLights";
 import { seasonalHomepageEnabled } from "@/data/seasonal";
-import { clientPortalUrl, faqIntro, faqs, footerAnchorLinks, homepageCopy, inquiryCopy, portal, resourcesNavigation, serviceNavigation, serviceOptions, services, socials, steps, websiteDiagnosis } from "@/data/site";
+import { clientPortalUrl, faqIntro, faqs, homepageCopy, inquiryCopy, portal, serviceOptions, services, steps, websiteDiagnosis } from "@/data/site";
 import { preselectService, servicePages } from "@/data/services";
 import { healthCheck, healthCheckPath } from "@/data/resources";
-import { ResourceNavigationLink } from "@/components/site/ResourceNavigationLink";
 import { cn } from "@/lib/utils";
 import headshot from "@/assets/alexis-headshot.png.asset.json";
 
@@ -78,7 +77,6 @@ function Home() {
         <Faq />
         <Contact />
       </main>
-      <Footer />
     </div>
   );
 }
@@ -485,7 +483,8 @@ function Contact() {
             {homepageCopy.contactHeading}
           </h2>
           <p className="mt-8 text-lg leading-relaxed text-muted-foreground">{homepageCopy.contactIntro}</p>
-          <div className="mt-12 border-t pt-8">
+          <PublicContactLinks className="mt-6" />
+          <div className="mt-10 border-t pt-8">
             <p className="font-serif text-2xl">{homepageCopy.chatHeading}</p>
             <p className="mt-2 leading-relaxed text-muted-foreground">{homepageCopy.chatIntro}</p>
             <BookingLink placement="contact" className="group mt-4 inline-flex items-center gap-2 text-sm">
@@ -500,60 +499,5 @@ function Contact() {
         </Reveal>
       </div>
     </section>
-  );
-}
-
-/* ---------- Footer ---------- */
-function Footer() {
-  return (
-    <footer className="bg-ink px-6 pb-10 pt-20 text-ink-foreground md:px-10">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-12 xl:flex-row xl:items-start xl:justify-between">
-          <div>
-            <Wordmark className="text-4xl md:text-5xl" />
-            <p className="mt-3 font-serif text-xl italic text-ink-foreground/70">Thoughtfully designed. Purposefully built.</p>
-          </div>
-          <nav aria-label="Footer" className="grid gap-8 sm:grid-cols-2 xl:max-w-2xl">
-            <ul className="space-y-3 text-sm">
-              {serviceNavigation.map((item) => <li key={item.label}><ServiceNavigationLink item={item} className="link-underline" /></li>)}
-            </ul>
-            <div className="space-y-6">
-            <div>
-              <p className="eyebrow text-ink-foreground/70">Resources</p>
-              <ul className="mt-4 space-y-4 text-sm">
-                {resourcesNavigation.map((item) => (
-                  <li key={item.label}>
-                    <ResourceNavigationLink item={item} placement="footer" noteClassName="text-ink-foreground/70" />
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
-              {footerAnchorLinks.map((l) => (
-                <li key={l.id}><a href={`/#${l.id}`} className="link-underline">{l.label}</a></li>
-              ))}
-            </ul>
-            {(socials.linkedin || socials.email) && (
-              <ul className="flex gap-8 text-sm">
-                {socials.linkedin && <li><a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline">LinkedIn</a></li>}
-                {socials.email && <li><a href={`mailto:${socials.email}`} className="link-underline">Email</a></li>}
-              </ul>
-            )}
-            <ul className="flex gap-8 text-sm">
-              <li><a href={clientPortalUrl} className="link-underline">Client Login</a></li>
-              <li><a href="/#contact" className="link-underline">{inquiryCopy.primaryCta}</a></li>
-            </ul>
-            </div>
-          </nav>
-        </div>
-        <div className="mt-16 flex flex-col gap-2 border-t border-ink-foreground/15 pt-6 text-xs text-ink-foreground/75 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} Alexis Beam. All rights reserved.</p>
-          <p className="flex gap-6">
-            <Link to="/privacy-policy" className="link-underline">Privacy Policy</Link>
-            <span className="font-serif text-sm italic">Made thoughtfully, by Alexis.</span>
-          </p>
-        </div>
-      </div>
-    </footer>
   );
 }

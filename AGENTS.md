@@ -32,3 +32,4 @@
 - Resource-page analytics are wired in `src/lib/resource-analytics.ts`, which maps the assessment window events to GA4 events through `track` with only the resource and section ids — so answers, scores and personal data never reach analytics.
 - Marketing and analytics tags initialize only on non-preview hosts via `src/lib/analytics-env.ts`; preview and local development stay silent unless the localStorage debug key is set.
 - Resource navigation groups live in `resourceNavigationGroups` in `src/data/site.ts`; desktop and mobile menus use the groups, the footer uses flattened `resourcesNavigation`, and `ResourceNavigationLink` preserves CTA tracking attributes.
+- The shared public `Footer` renders once after the root `Outlet`; public email/social URLs live in `socials` and render through `PublicContactLinks` in the contact area and footer.

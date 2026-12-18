@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { ResourceHeader } from "@/components/site/ResourceHeader";
 import { storefrontGuide as article, type ArticleLink } from "@/data/resources";
@@ -117,15 +117,6 @@ function StorefrontGuide() {
           </div>
         </article>
       </main>
-      <footer className="bg-ink px-6 py-10 text-ink-foreground md:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-xs text-ink-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Alexis Beam. All rights reserved.</p>
-          <p className="flex gap-6">
-            <Link to="/" className="link-underline">Home</Link>
-            <Link to="/privacy-policy" className="link-underline">Privacy Policy</Link>
-          </p>
-        </div>
-      </footer>
     </>
   );
 }

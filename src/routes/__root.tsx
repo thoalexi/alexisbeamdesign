@@ -18,6 +18,7 @@ import { initAnalytics } from "../lib/analytics";
 import { captureAttribution } from "../lib/attribution";
 import { shouldSendAnalyticsEvents } from "../lib/analytics-env";
 import { ThemeProvider } from "@/components/site/ThemeProvider";
+import { Footer } from "@/components/site/Footer";
 import { themeBootstrap } from "@/data/themes";
 
 function NotFoundComponent() {
@@ -190,7 +191,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ThemeProvider><Outlet /></ThemeProvider>
+      <ThemeProvider><Outlet /><Footer /></ThemeProvider>
     </QueryClientProvider>
   );
 }

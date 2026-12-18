@@ -19,8 +19,8 @@ export const homepageCopy = {
   aboutApproach: "For your business, that means a website designed around how your customers actually think, and digital tools built around how you actually work. When we work together, I start by listening: what’s working, what’s frustrating, and what you want to accomplish.",
   aboutClosing: "Because looking good is important. Working well is essential.",
   differentiator: "A website should help people understand your business and take the next step. Connected tools and practical automation can make the work behind it simpler, too.",
-  contactIntro: "Whether you've got a fully formed idea or just know something needs to change, I'd love to hear about it.",
-  contactHeading: "Tell me what you're dreaming up.",
+  contactIntro: "Whether you have a detailed idea or just know something needs to change, we can figure it out together.",
+  contactHeading: "Tell me about your project.",
   chatHeading: "Prefer a conversation?",
   chatIntro: "A free 15-minute chat is optional. We can also talk through your project by email.",
   followUp: "Once I learn a little about what you have in mind, I'll be in touch to discuss next steps. No pressure, no commitment.",
@@ -39,10 +39,11 @@ export const footerAnchorLinks = [
   { id: "faq", label: "FAQ" },
 ] as const;
 
-/** Leave null until real details exist — links are hidden when null. */
+/** Approved public contact details, shared by the contact area and footer. */
 export const socials = {
-  linkedin: null as string | null, // TODO: add LinkedIn profile URL
-  email: null as string | null, // TODO: add public email address
+  email: "alexis@alexisbeamdesign.com",
+  linkedin: "https://www.linkedin.com/in/alexisbeam/",
+  instagram: "https://www.instagram.com/alexisbeamdesign/",
 };
 
 export const services = [
