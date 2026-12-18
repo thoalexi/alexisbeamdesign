@@ -89,22 +89,36 @@ export const services = [
 /** Client portal for active projects. */
 export const clientPortalUrl = "https://portal.alexisbeamdesign.com";
 
-/** $125 Website Diagnosis offer for people who already have a website. Purchased only on its own page. */
+const diagnosisPricing = {
+  currentPriceCents: 12500,
+  currentPriceThrough: "December",
+  newPriceCents: 17500,
+  newPriceFrom: "January",
+} as const;
+const dollars = (cents: number) => `$${Math.round(cents / 100)}`;
+const currentDiagnosisPrice = dollars(diagnosisPricing.currentPriceCents);
+const newDiagnosisPrice = dollars(diagnosisPricing.newPriceCents);
+
+/** The main site's only source for the Diagnosis offer, prices, dates, and promotional copy. */
 export const websiteDiagnosis = {
+  ...diagnosisPricing,
+  currentPrice: currentDiagnosisPrice,
+  newPrice: newDiagnosisPrice,
   url: "https://websiteaudit.alexisbeamdesign.com",
+  navigationLabel: `Website Diagnosis · ${currentDiagnosisPrice}`,
   banner: {
+    ...diagnosisPricing,
+    currentPrice: currentDiagnosisPrice,
+    newPrice: newDiagnosisPrice,
     introduction: "Book a Website Diagnosis",
-    currentPriceCents: 12500,
-    currentPriceThrough: "December",
-    newPriceCents: 17500,
-    newPriceFrom: "January",
+    accessibleLabel: `Book a Website Diagnosis for ${currentDiagnosisPrice} through ${diagnosisPricing.currentPriceThrough}, ${newDiagnosisPrice} in ${diagnosisPricing.newPriceFrom}`,
   },
   redesignCallout: {
     heading: "Not sure your website needs a redesign?",
-    body: "For $125, I’ll review your site on desktop and mobile and tell you what’s working, what’s worth fixing, and what I’d tackle first. If a few changes will do the job, I’ll tell you that, too.",
-    cta: "Explore the $125 Website Diagnosis →",
+    body: `For ${currentDiagnosisPrice}, I’ll review your site on desktop and mobile and tell you what’s working, what’s worth fixing, and what I’d tackle first. If a few changes will do the job, I’ll tell you that, too.`,
+    cta: `Explore the ${currentDiagnosisPrice} Website Diagnosis →`,
   },
-  homepageLink: "Not sure what needs fixing? Explore the $125 Website Diagnosis →",
+  homepageLink: `Not sure what needs fixing? Explore the ${currentDiagnosisPrice} Website Diagnosis →`,
 };
 
 export type ServiceDestination =
@@ -116,7 +130,7 @@ export const serviceNavigation: ServiceDestination[] = [
   { label: "Website Design", to: "/small-business-web-design" },
   { label: "Website Redesign", to: "/website-redesign" },
   { label: "Automation & Digital Tools", to: "/workflow-automation" },
-  { label: "Website Diagnosis · $125", url: websiteDiagnosis.url },
+  { label: websiteDiagnosis.navigationLabel, url: websiteDiagnosis.url },
 ];
 
 export type ResourceEntry = "health_check" | "storefront_guide" | "website_diagnosis";

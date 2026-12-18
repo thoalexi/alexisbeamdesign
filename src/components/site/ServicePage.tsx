@@ -71,7 +71,7 @@ export function ServicePageLayout({ service }: { service: ServicePage }) {
           </div>
         </section>
 
-        {/* $125 Website Diagnosis callout (redesign page only) */}
+        {/* Website Diagnosis callout (redesign page only) */}
         {service.slug === "website-redesign" && (
           <section className="px-6 py-16 md:px-10 md:py-20">
             <div className="mx-auto max-w-7xl">

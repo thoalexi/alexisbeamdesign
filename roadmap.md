@@ -1,6 +1,7 @@
-# Roadmap — Contact and shared footer
+# Roadmap — Compact header and Diagnosis pricing
 
-- [x] Update homepage contact messaging and add public contact/social links
-- [x] Create one accessible shared footer with services, resources, FAQ, Client Login, contact, socials, and Privacy Policy
-- [x] Use the shared footer on every public page without changing forms, submissions, booking, or legal copy
-- [x] Verify links, labels, required fields, all four personalities, and mobile layouts; do not publish
+- [x] Replace the always-visible personality choices with an accessible compact disclosure
+- [x] Reduce fixed-header clutter and verify banner, navigation, anchors, focus, and mobile menu spacing
+- [x] Centralize all main-site Website Diagnosis prices, dates, and promotional copy without changing the offer
+- [x] Inspect the separate paid Diagnosis project read-only and report references needing coordination
+- [x] Verify all personalities, responsive layouts, tests, and accessibility; do not publish

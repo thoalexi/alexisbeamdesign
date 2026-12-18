@@ -12,6 +12,14 @@ describe("WebsiteAuditor banner offer", () => {
     expect(websiteDiagnosis.banner.newPriceFrom).toBe("January");
   });
 
+  it("derives visible, spoken, and navigation copy from the same offer", () => {
+    const banner = websiteDiagnosis.banner;
+    expect(banner.currentPrice).toBe("$125");
+    expect(banner.newPrice).toBe("$175");
+    expect(banner.accessibleLabel).toBe(`${banner.introduction} for ${banner.currentPrice} through ${banner.currentPriceThrough}, ${banner.newPrice} in ${banner.newPriceFrom}`);
+    expect(websiteDiagnosis.navigationLabel).toBe(`Website Diagnosis · ${websiteDiagnosis.currentPrice}`);
+  });
+
   it("sends audit visitors to the dedicated offer website", () => {
     expect(websiteDiagnosis.url).toBe("https://websiteaudit.alexisbeamdesign.com");
   });

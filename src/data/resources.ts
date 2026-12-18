@@ -4,6 +4,8 @@
  * Copy is supplied by Alexis: keep it verbatim.
  */
 
+import { websiteDiagnosis } from "@/data/site";
+
 /** A phrase inside a paragraph's text that links out; `text` must appear in the paragraph exactly once. */
 export type ArticleLink = { text: string; href: string };
 
@@ -257,7 +259,7 @@ export const healthCheck = {
   diagnosis: {
     heading: "Knowing something isn’t working and knowing why are two different things.",
     text: [
-      "My $125 Website Diagnosis is a human-reviewed evaluation of your website, informed by my background in cognitive psychology, user experience, and web development.",
+      `My ${websiteDiagnosis.currentPrice} Website Diagnosis is a human-reviewed evaluation of your website, informed by my background in cognitive psychology, user experience, and web development.`,
       "I’ll examine how people experience your website, identify potential technical and usability issues, and provide prioritized recommendations so you know what deserves your attention first.",
     ],
     receiveHeading: "What you’ll receive:",
@@ -274,10 +276,10 @@ export const healthCheck = {
       "Just a second set of eyes with the expertise to know what to look for.",
     ],
     facts: [
-      { term: "Price:", text: "$125" },
+      { term: "Price:", text: websiteDiagnosis.currentPrice },
       { term: "Delivery:", text: "Within three business days of completed intake." },
     ],
-    primary: { label: "Get My Website Diagnosis", href: "https://websiteaudit.alexisbeamdesign.com", cta: "website-diagnosis" },
+    primary: { label: "Get My Website Diagnosis", href: websiteDiagnosis.url, cta: "website-diagnosis" },
     secondary: { label: "Learn more about Alexis Beam Design" },
     /** Printed on the results report, followed by the full address as plain text. */
     printLabel: "Website Diagnosis:",

@@ -55,7 +55,7 @@ export function Header() {
       )}
     >
       <AuditBanner />
-      <nav aria-label="Main" className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 py-4 md:px-10">
+      <nav aria-label="Main" className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6 md:px-10 xl:h-16">
         <Link to="/" aria-label="alexis beam design." onClick={closeMobile}>
           <Wordmark />
         </Link>
@@ -129,15 +129,15 @@ export function Header() {
         </Button>
       </nav>
       <div className={cn("border-t transition-colors duration-500", scrolled || open ? "" : "border-transparent")}>
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
+        <div className="mx-auto flex h-11 max-w-7xl items-center justify-between gap-4 px-6 md:px-10">
           <ThemeSelector />
-          <a href={clientPortalUrl} className="link-underline hidden min-h-9 items-center text-xs text-muted-foreground hover:text-foreground xl:inline-flex">Client Login</a>
+          <a href={clientPortalUrl} className="link-underline hidden min-h-11 items-center text-xs text-muted-foreground hover:text-foreground xl:inline-flex">Client Login</a>
         </div>
       </div>
       <div
         id="mobile-menu"
         hidden={!open}
-        className="h-[calc(100dvh-6.75rem-var(--audit-banner-height))] overflow-y-auto bg-background px-6 pb-10 pt-8 xl:hidden"
+        className="h-[calc(100dvh-6.25rem-var(--audit-banner-height))] overflow-y-auto bg-background px-6 pb-10 pt-8 xl:hidden"
       >
         <ul className="space-y-2">
           {navLinks.map((l, i) => (
