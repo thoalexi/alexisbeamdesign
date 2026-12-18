@@ -9,7 +9,7 @@ export const homepageCopy = {
     statement: "Designed around how people think. Built around how businesses work.",
     items: [
       { title: "Ph.D.", description: "Psychology & Cognitive Science", detail: "University of Notre Dame" },
-      { title: "12+ years", description: "Data, technology & business strategy" },
+      { title: "13+ years", description: "Data, technology & business strategy" },
       { title: "Woman-owned", description: "Independent design studio" },
     ],
   },
